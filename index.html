@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="从 XReader 和 SmartReminder 的实战出发，查阅 Lauren Tan 的 pstack 与 Matt Pocock 的 100 个 AI 编程 Skill。">
+  <title>AI Skill 实战手册</title>
+  <style>:root {
+  --ink: #17172a;
+  --muted: #53546b;
+  --line: #ddddea;
+  --purple: #5435b5;
+  --night: #15112c;
+  --accent: #d9f875;
+  --paper: #fcfcff;
+  --font: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--font); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #8a63ef; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.16; }
+.container { width: min(1216px, calc(100% - 80px)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 5; top: .5rem; left: 1rem; transform: translateY(-180%); padding: .6rem 1rem; background: #fff; color: var(--ink); }
+.skip-link:focus { transform: none; }
+.site-header { position: sticky; top: 0; z-index: 3; background: #fcfcfff7; backdrop-filter: blur(16px); border-bottom: 1px solid #ebebf3; }
+.header-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; gap: .62rem; align-items: center; font-weight: 760; letter-spacing: -.03em; }
+.brand-icon { display: grid; grid-template: repeat(2, 5px) / repeat(2, 5px); gap: 3px; align-content: center; justify-content: center; background: #241944; width: 30px; height: 30px; border-radius: 8px; }
+.brand-icon i { background: #d9cafe; border-radius: 1px; }
+.brand-icon i:last-child { background: var(--accent); }
+.header-inner nav, .footer-inner nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+.header-inner nav a { color: var(--muted); font-size: .92rem; font-weight: 650; }
+.header-inner nav a:hover { color: var(--purple); }
+.hero { color: #fff; background: radial-gradient(ellipse at 85% 18%, #382361 0%, transparent 63%), #15112c; position: relative; overflow: hidden; }
+.hero::before { position: absolute; content: ""; inset: 0 0 0 44%; background: radial-gradient(circle at 1px 1px, #c1a9fe33 1px, transparent 1.3px) 0 0 / 19px 19px; mask-image: linear-gradient(90deg, transparent, #000 45%); pointer-events: none; }
+.hero-inner { position: relative; display: grid; grid-template-columns: 1.2fr .92fr; align-items: center; gap: clamp(30px, 5vw, 80px); min-height: 470px; padding-block: 65px; }
+.hero-authors { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; color: #ded3ff; font-size: .88rem; font-weight: 600; margin-bottom: 1.18rem; }
+.hero-authors span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; margin: 0 .68rem .15rem 0; }
+.hero h1 { font-size: clamp(2.15rem, 4.3vw, 4.15rem); line-height: 1.13; font-weight: 830; letter-spacing: -.065em; }
+.hero h1 em { color: #d9f875; font-style: normal; }
+.hero-intro { max-width: 34rem; color: #e5dff3; margin-top: 1.35rem; font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
+.button { display: inline-flex; align-items: center; min-height: 44px; justify-content: center; padding: .54rem .96rem; font-size: .92rem; font-weight: 730; border: 1px solid transparent; border-radius: 9px; }
+.button-bright { background: var(--accent); color: #242839; }
+.button-bright:hover { background: #e8ff9e; }
+.button-outline { color: #f4efff; border-color: #9d89be86; }
+.button-outline:hover { background: #ffffff18; }
+.button-dark { color: #fff; background: #27194b; }
+.button-dark:hover { background: #423075; }
+.hero-routes { display: grid; gap: 15px; }
+.hero-route { display: grid; gap: 1.12rem; padding: 1.14rem 1.27rem 1.1rem; border: 1px solid #ffffff35; background: linear-gradient(145deg,#ffffff18,#ffffff0c); border-radius: 17px; box-shadow: 0 12px 32px #100a2a45; transition: border-color .18s, transform .18s; }
+.hero-route:hover { transform: translateY(-2px); border-color: #e0d1ffbf; }
+.route-label { display: flex; gap: .85rem; align-items: center; }
+.route-label strong { display: block; font-size: 1.18rem; line-height: 1.2; }
+.route-label small { font-size: .86rem; color: #e2d9f5; }
+.route-icon { flex: 0 0 37px; width: 37px; height: 37px; background: #bfa3ff; border-radius: 10px; color: #211542; display: flex; align-items: center; justify-content: center; position: relative; }
+.icon-wave { gap: 2.5px; }
+.icon-wave i { width: 2px; height: 10px; background: currentColor; border-radius: 2px; }
+.icon-wave i:nth-child(2) { height: 17px; }
+.icon-wave i:nth-child(3) { height: 22px; }
+.icon-wave i:nth-child(4) { height: 13px; }
+.icon-clock { background: var(--accent); }
+.icon-clock::before { content: ""; width: 16px; height: 16px; border: 2px solid; border-radius: 50%; }
+.icon-clock::after { content: ""; width: 4px; height: 5px; position: absolute; top: 13px; left: 17px; border-left: 2px solid; border-bottom: 2px solid; border-bottom-left-radius: 2px; }
+.route-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: center; }
+.route-track span { text-align: center; font-size: .875rem; padding: .27rem .12rem; background: #bca3f52b; border: 1px solid #cbb2fc26; border-radius: 6px; }
+.route-s .route-track span { background: #d9f87512; border-color: #dcf38c26; }
+.section { padding-block: 58px 64px; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.4rem; margin-bottom: 1.5rem; }
+.section-heading h2 { font-size: clamp(1.85rem, 3.2vw, 2.62rem); font-weight: 800; letter-spacing: -.05em; }
+.section-heading p { color: var(--muted); margin-top: .47rem; }
+.case-jumps { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.text-link { color: var(--purple); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.text-link:hover { color: #38217d; }
+.case-tabs { display: flex; gap: .5rem; padding: 0; border-bottom: 1px solid var(--line); }
+.case-tabs button { background: transparent; color: #54536b; border: 0; border-bottom: 3px solid transparent; padding: .65rem 1rem; text-align: left; font-weight: 700; }
+.case-tabs button small { font-size: .875rem; font-weight: 500; padding-left: .35rem; }
+.case-tabs button[aria-selected="true"] { color: var(--purple); border-bottom-color: #7956dc; }
+.case-panel { padding: 1.4rem; margin-top: 1.1rem; background: #f5f1ff; border: 1px solid #e4d9fb; border-radius: 16px; }
+.case-panel.case-smartreminder { background: #edf5f2; border-color: #d4e6de; }
+.case-top { display: grid; grid-template-columns: 1.15fr 1fr; align-items: start; gap: 1.5rem; margin-bottom: 1rem; }
+.case-top h3, .next-steps h3 { font-size: 1.27rem; letter-spacing: -.025em; }
+.case-top p, .next-steps p { color: var(--muted); margin-top: .3rem; }
+.case-evidence { padding-left: 1rem; border-left: 2px solid #a17be9; }
+.case-smartreminder .case-evidence { border-color: #448875; }
+.case-evidence p { margin: 0; }
+.case-evidence a { display: inline-block; margin-top: .21rem; font-size: .875rem; }
+.case-track { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); list-style: none; margin: 0; padding: 0; gap: .68rem; }
+.case-step { background: #fff; border: 1px solid #ded8ed; border-radius: 10px; padding: .85rem; min-width: 0; }
+.case-step p { font-size: .94rem; line-height: 1.55; color: #41415a; }
+.case-step strong { display: block; margin-bottom: .35rem; line-height: 1.35; }
+.case-step .step-code { display: inline-block; color: var(--purple); font: .81rem/1.3 var(--mono); padding: .36rem 0 .1rem; overflow-wrap: anywhere; }
+.case-step .step-code:hover { text-decoration: underline; }
+.case-continuation { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #dcd4e9; }
+.case-continuation h4, .progression-head h3 { margin: 0; font-size: 1.24rem; letter-spacing: -.025em; line-height: 1.25; }
+.case-continuation > p, .progression-head p { color: var(--muted); margin-top: .3rem; }
+.progression-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; list-style: none; padding: 0; margin: .75rem 0 0; }
+.progression-step { padding: .8rem .86rem; border: 1px solid #ded8ed; border-radius: 10px; background: #fff; min-width: 0; }
+.progression-step strong { display: block; line-height: 1.35; }
+.progression-step p { margin-top: .36rem; font-size: .94rem; line-height: 1.55; color: #41415a; }
+.progression-result span { color: #574982; font-size: .875rem; font-weight: 700; margin-right: .5rem; }
+.aftercare, .handoff-section, .wrap-up { margin-top: 1.7rem; padding: 1.2rem 1.4rem; border: 1px solid #e0e1eb; border-radius: 16px; background: #f4f5fa; }
+.handoff-section { background: #f6f2ff; border-color: #e2d8fa; }
+.handoff-example { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem 1rem; margin: .85rem 0 0; padding: .75rem .86rem; border: 1px solid #ded2ef; border-radius: 10px; background: #fdfaff; }
+.handoff-example dt { font-weight: 700; color: #4b3d70; font-size: .9rem; }
+.handoff-example dd { margin: .16rem 0 0; font-size: .94rem; line-height: 1.55; color: #41415a; }
+.wrap-up { background: #f4f6ff; border-color: #dce1f7; }
+.wrap-group { margin-top: 1.1rem; }
+.wrap-group h4 { margin: 0; font-size: 1.04rem; }
+.wrap-example { margin-top: .85rem; padding: .7rem .85rem; border-left: 3px solid #8164c8; background: #fdfcff; border-radius: 0 8px 8px 0; }
+.wrap-example p { color: var(--muted); margin-top: .21rem; }
+.retro-prompt { margin-top: 1rem; }
+.retro-prompt label { display: block; font-weight: 730; margin-bottom: .35rem; }
+.retro-prompt textarea { display: block; width: 100%; min-height: 7rem; padding: .65rem .78rem; resize: vertical; border: 1px solid #d8d7e9; border-radius: 8px; background: #fff; color: var(--ink); font: .94rem/1.55 var(--font); }
+.retro-prompt-actions { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-top: .55rem; }
+.retro-prompt-actions span { color: var(--muted); font-size: .875rem; }
+.next-steps { margin-top: 2.15rem; display: grid; grid-template-columns: .9fr 2.35fr; align-items: start; gap: 1.5rem; }
+.next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.next-card { border: 1px solid var(--line); padding: .73rem .8rem; border-radius: 8px; background: white; }
+.next-card strong { display: block; line-height: 1.3; }
+.next-links { display: flex; flex-wrap: wrap; gap: .18rem .6rem; margin-top: .35rem; }
+.next-links a, .detail-cases a { color: var(--purple); font: .84rem/1.45 var(--mono); overflow-wrap: anywhere; }
+.next-links a:hover, .detail-cases a:hover { text-decoration: underline; }
+.catalog-section { background: #f2f3f8; border-top: 1px solid #e4e6ef; }
+.catalog-controls { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: .76rem; }
+.catalog-controls label { display: block; margin-bottom: .26rem; color: #37374f; font-size: .9rem; font-weight: 680; }
+.search-wrap, .select-wrap { display: block; position: relative; }
+.catalog-controls input, .catalog-controls select { min-height: 47px; width: 100%; color: var(--ink); border: 1px solid #d4d5e4; border-radius: 8px; background: #fff; padding: .55rem .7rem; }
+.catalog-controls input { padding-left: 2.25rem; }
+.catalog-controls input::placeholder { color: #666779; }
+.search-icon { pointer-events: none; position: absolute; left: .86rem; top: 50%; transform: translateY(-58%); width: 12px; height: 12px; border: 1.7px solid #54546e; border-radius: 50%; }
+.search-icon::after { content:""; position: absolute; width: 6px; height: 1.7px; background: #54546e; transform: rotate(46deg); bottom: -3px; right: -4px; }
+.catalog-controls select { appearance: none; padding-right: 1.75rem; }
+.select-wrap::after { content: ""; position: absolute; right: .78rem; top: 43%; width: 7px; height: 7px; border-right: 1.6px solid #54546e; border-bottom: 1.6px solid #54546e; transform: rotate(45deg); pointer-events: none; }
+.catalog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-block: 1rem; }
+.repo-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.repo-filters button { white-space: nowrap; border: 1px solid #d8d8e6; background: #fff; color: #414159; padding: .27rem .58rem; border-radius: 7px; font-size: .875rem; font-weight: 630; }
+.repo-filters button span { color: #68667a; margin-left: .16rem; }
+.repo-filters button[aria-pressed="true"] { color: #382179; border-color: #c2aef4; background: #ede4ff; }
+#result-count { font-size: .875rem; color: #55566d; white-space: nowrap; }
+.skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; }
+.skill-card { background: #fff; border: 1px solid #dadce9; display: grid; align-content: start; gap: .37rem; padding: .84rem .9rem; border-radius: 11px; min-height: 124px; transition: border-color .15s, box-shadow .15s; }
+.skill-card:hover { border-color: #a784ed; box-shadow: 0 4px 12px #3c227011; }
+.skill-card .card-meta { color: #55487d; font-size: .875rem; }
+.card-meta.is-matt { color: #215d57; }
+.skill-card strong { font: 700 .92rem/1.3 var(--mono); overflow-wrap: anywhere; }
+.skill-card p { text-wrap: pretty; color: #45465d; font-size: .94rem; line-height: 1.35; }
+.empty { padding: 1rem; border: 1px dashed #c1bfd3; grid-column: 1 / -1; border-radius: 8px; }
+.site-footer { background: #17142c; color: #f1ecff; }
+.footer-inner { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; padding-block: 1.6rem; }
+.footer-inner p, .footer-inner a { color: #e2d8f9; font-size: .875rem; }
+.footer-inner a:hover { text-decoration: underline; }
+.footer-inner nav { gap: .55rem 1.4rem; flex-wrap: wrap; }
+dialog { color: var(--ink); background: #fff; width: min(675px, calc(100% - 24px)); max-height: calc(100dvh - 36px); border: 1px solid #ded9ec; padding: 0; border-radius: 17px; box-shadow: 0 22px 70px #1d143659; }
+dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
+.detail-shell { padding: clamp(1rem, 4vw, 1.65rem); }
+.detail-top { display: flex; gap: .75rem; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.detail-top p { color: var(--purple); font-size: .875rem; font-weight: 650; }
+.detail-top button { background: #f2edfa; color: #23183c; border: 0; min-width: 42px; min-height: 42px; border-radius: 9px; font-size: 1.5rem; line-height: 1; }
+.detail-top button:hover { background: #e5d9fa; }
+#detail-title { font-family: var(--mono); font-size: clamp(1.24rem, 4vw, 1.9rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.detail-subtitle { font-weight: 650; color: #58536d; margin-top: .25rem; }
+.detail-fields { margin: .9rem 0; }
+.detail-fields div { padding: .68rem 0; border-top: 1px solid #e7e4ef; }
+.detail-fields dt { font-weight: 760; font-size: .95rem; }
+.detail-fields dd { margin: .16rem 0 0; color: #43445b; text-wrap: pretty; }
+.detail-flow { padding-left: 1.32rem; margin: .25rem 0 0; }
+.detail-flow li + li { margin-top: .25rem; }
+.detail-cases { margin: .58rem 0 .8rem; padding: .62rem .7rem; background: #f5f1fd; border-radius: 8px; }
+.detail-cases strong { margin-right: .5rem; font-size: .88rem; }
+.detail-cases a + a { margin-left: .8rem; }
+.detail-footer { display: flex; gap: .5rem; margin-top: .75rem; }
+@media (max-width: 930px) {
+  .container { width: calc(100% - 48px); }
+  .hero-inner { gap: 30px; min-height: 430px; }
+  .case-track { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .progression-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .container { width: calc(100% - 32px); }
+  .header-inner { min-height: 58px; gap: .65rem; }
+  .header-inner nav { gap: .75rem; }
+  .brand { gap: .38rem; font-size: .94rem; }
+  .brand-icon { width: 25px; height: 25px; }
+  .hero-inner { grid-template-columns: minmax(0,1fr); min-height: auto; padding-block: 36px 38px; gap: 1.5rem; }
+  .hero::before { inset: 28% 0 0 10%; }
+  .hero-authors { margin-bottom: .72rem; }
+  .hero h1 { letter-spacing: -.06em; }
+  .hero-intro { margin-top: .8rem; font-size: 1rem; }
+  .hero-actions { margin-top: 1rem; }
+  .hero-routes { gap: 9px; }
+  .hero-route { padding: .72rem .82rem; gap: .56rem; }
+  .section { padding-block: 36px 42px; }
+  .section-heading { align-items: flex-start; flex-wrap: wrap; gap: .4rem .8rem; }
+  .case-tabs button { padding: .56rem .45rem; flex: 1; }
+  .case-tabs button small { display: block; padding-left: 0; }
+  .case-panel { padding: .72rem; }
+  .aftercare, .handoff-section, .wrap-up { padding: .72rem; }
+  .handoff-example { grid-template-columns: minmax(0,1fr); }
+  .case-top, .next-steps { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .case-step { padding: .62rem; }
+  .catalog-controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .search-field { grid-column: 1 / -1; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: .75rem; }
+}
+@media (max-width: 560px) {
+  .progression-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 410px) {
+  .container { width: calc(100% - 24px); }
+  .header-inner nav { gap: .52rem; }
+  .header-inner nav a { font-size: .875rem; }
+  .catalog-toolbar { align-items: flex-start; flex-direction: column; gap: .45rem; }
+  .skill-grid { grid-template-columns: minmax(0,1fr); }
+  .skill-card { min-height: 98px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#cases">跳到实战案例</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AI Skill 实战手册</a>
+      <nav aria-label="站点导航"><a href="#cases">实战案例</a><a href="#catalog">Skill 目录</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-authors"><span>Lauren Tan · pstack</span><span>Matt Pocock · Skills</span></p>
+          <h1 id="main-title">从手头的任务出发，<br><em>找到合适的 Skill</em></h1>
+          <p class="hero-intro">从两个真实项目出发，看需求怎样变成工单，工单怎样实现、验证和交付，以及上线后遇到问题怎么修。</p>
+          <div class="hero-actions"><a class="button button-bright" href="#cases">看实战案例</a><a class="button button-outline" href="#catalog">查 100 个 Skill</a></div>
+        </div>
+        <div class="hero-routes" aria-label="两条实践路线">
+          <a class="hero-route route-x" href="#case-xreader" data-case-jump="xreader">
+            <span class="route-label"><span class="route-icon icon-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong>XReader</strong><small>从需求对齐到实现与交付</small></span></span>
+            <span class="route-track"><span>对齐</span><span>拆票</span><span>实现</span><span>交付</span></span>
+          </a>
+          <a class="hero-route route-s" href="#case-smartreminder" data-case-jump="smartreminder">
+            <span class="route-label"><span class="route-icon icon-clock" aria-hidden="true"></span><span><strong>SmartReminder</strong><small>从离家提醒验收到上线后修复</small></span></span>
+            <span class="route-track"><span>采访</span><span>验收</span><span>交付</span><span>修复</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="cases" aria-labelledby="cases-title">
+      <div class="section-heading"><div><h2 id="cases-title">两条实战路线</h2><p>从技术爬爬虾的演示出发，看每一步解决了什么，以及它把什么交给下一步。</p></div><nav class="case-jumps" aria-label="案例相关链接"><a class="text-link" href="#handoff">换 Agent 与人接手</a><a class="text-link" href="#repair">上线后问题修复</a><a class="text-link" href="#wrap-up">文档与单次复盘</a><a class="text-link" href="https://www.bilibili.com/video/BV1vfyczoE7U/" target="_blank" rel="noopener noreferrer">B 站原视频</a></nav></div>
+      <div class="case-tabs" role="tablist" aria-label="选择案例">
+        <button id="tab-xreader" type="button" role="tab" data-case="xreader" aria-selected="true" aria-controls="case-xreader">XReader <small>需求到交付</small></button>
+        <button id="tab-smartreminder" type="button" role="tab" data-case="smartreminder" aria-selected="false" aria-controls="case-smartreminder" tabindex="-1">SmartReminder <small>验收到维护</small></button>
+      </div>
+      <div id="case-panels"></div>
+      <section class="handoff-section" id="handoff" aria-labelledby="handoff-title">
+        <div class="progression-head"><h3 id="handoff-title">换 Agent、人接手，怎么确认理解一致</h3><p>切换会话、暂停后回来，或遇到需要人决定的事时，先交接状态和证据，再确认下一步。</p></div>
+        <ol class="progression-grid" id="handoff-steps"></ol>
+        <dl class="handoff-example" id="handoff-example" aria-label="当前案例的交接示例"></dl>
+      </section>
+      <section class="aftercare" id="repair" aria-labelledby="repair-title">
+        <div class="progression-head"><div><h3 id="repair-title">上线后发现问题，怎么修</h3><p>流程示例 · <span id="repair-example"></span></p></div></div>
+        <ol class="progression-grid" id="repair-steps"></ol>
+      </section>
+      <section class="wrap-up" id="wrap-up" aria-labelledby="wrap-up-title">
+        <div class="progression-head"><h3 id="wrap-up-title">后期文档整理与单次 AI 会话复盘</h3><p>交付后更新团队要继续使用的文档。遇到一次走弯路的 AI 会话，从它的真实证据提出下一次能落实的改法。</p></div>
+        <div class="wrap-group"><h4>把更新写到该维护的位置</h4><ol class="progression-grid" id="docs-steps"></ol></div>
+        <div class="wrap-group"><h4>针对一次会话提出改正建议</h4><ol class="progression-grid" id="retro-steps"></ol></div>
+        <div class="wrap-example"><strong id="wrap-example-title"></strong><p id="wrap-example-text"></p></div>
+        <div class="retro-prompt">
+          <label for="retro-prompt-text">单次复盘提示词</label>
+          <textarea id="retro-prompt-text" rows="6" readonly spellcheck="false">请用 retro 只读复盘我指定的这一次 AI 编程会话。我会提供会话记录、当时的目标与边界、相关 diff 和实际验证结果。
+
+先对照目标和实际交付，再找影响最大的三个问题。每条按「证据 → 影响 → 原因（标明事实或推断）→ 下次怎么改 → 怎么验收」给建议。证据指向原回复、工具输出、文件或提交。
+
+说明哪些是本次补救，哪些值得改 Skill 或仓库导航，哪些可以用自动检查防复发。如果要改现有 Skill，用 reflect 给出目标文件和具体改法。先交复盘报告，等我确认再改。</textarea>
+          <div class="retro-prompt-actions"><button type="button" class="button button-dark" id="copy-retro">复制复盘提示词</button><span id="retro-copy-status" role="status" aria-live="polite"></span></div>
+        </div>
+      </section>
+      <div class="next-steps" aria-labelledby="next-title">
+        <div><h3 id="next-title">按问题继续</h3><p>视频里讲解的其他 Skill，可以接到任一案例的相应阶段。</p></div>
+        <div class="next-grid" id="next-grid"></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container section">
+        <div class="section-heading"><div><h2 id="catalog-title">完整 Skill 目录</h2><p>按任务阶段筛选，或直接搜命令和业务问题。点开任一条目查看接入步骤。</p></div></div>
+        <form class="catalog-controls" role="search" aria-label="搜索 Skill" id="catalog-controls">
+          <div class="search-field"><label for="search">搜索 Skill</label><div class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search" placeholder="试试 复现、拆票、tdd" autocomplete="off" aria-describedby="result-count"></div></div>
+          <div class="select-field"><label for="stage">工作流阶段</label><span class="select-wrap"><select id="stage"><option value="">全部阶段</option><option>对齐</option><option>设计</option><option>实施</option><option>验证</option><option>交接</option><option>治理</option></select></span></div>
+          <div class="select-field"><label for="scope">上游收录</label><span class="select-wrap"><select id="scope"><option value="">全部类型</option><option value="standard">常规 Skill</option><option value="principle">pstack 原则</option><option value="experimental">Matt 实验条目</option><option value="specific">Matt 专用工具</option></select></span></div>
+        </form>
+        <div class="catalog-toolbar">
+          <div class="repo-filters" role="group" aria-label="仓库筛选"><button type="button" data-repo="" aria-pressed="true">全部 <span>100</span></button><button type="button" data-repo="pstack" aria-pressed="false">pstack <span>60</span></button><button type="button" data-repo="matt" aria-pressed="false">Matt Pocock <span>40</span></button></div>
+          <p id="result-count" role="status" aria-live="polite"></p>
+        </div>
+        <div class="skill-grid" id="skill-grid"></div>
+        <noscript><p class="empty">此手册的案例切换和目录需要 JavaScript。可以直接打开页脚的官方源码列表。</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><strong>AI Skill 实战手册</strong><p>中文解读 · 源码快照核对于 2026-12-14</p></div>
+    <nav aria-label="查看上游源码">
+      <a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills" target="_blank" rel="noopener noreferrer">pstack 0.15.51 · 60 条</a>
+      <a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills" target="_blank" rel="noopener noreferrer">Matt Pocock 1.3.2 · 40 条</a>
+      <a href="https://rss.kksd.cc/video/13141" target="_blank" rel="noopener noreferrer">视频转写</a>
+    </nav>
+  </div></footer>
+  <dialog id="skill-detail" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <div class="detail-top"><p id="detail-meta"></p><button type="button" id="close-detail" aria-label="关闭详情"><span aria-hidden="true">×</span></button></div>
+      <h2 id="detail-title" tabindex="-1"></h2>
+      <p class="detail-subtitle" id="detail-subtitle"></p>
+      <dl class="detail-fields" id="detail-fields"></dl>
+      <div id="detail-cases" class="detail-cases" hidden></div>
+      <div class="detail-footer"><a class="button button-dark" id="detail-source" target="_blank" rel="noopener noreferrer">查看固定版本源码</a></div>
+    </div>
+  </dialog>
+  <script id="atlas-data" type="application/json">[{"id":"pstack/architect","repo":"pstack","name":"architect","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/architect/SKILL.md","phase":"设计","title":"先定模块形状","problem":"跨函数或模块的改动容易把状态归属、签名和依赖关系锁进第一份实现。","idea":"先追踪受影响系统，再画两种结构，选状态归属明确、调用方需要知道最少的一种。","when":"接口要变化、多个调用方受影响，或补丁已在重复。","flow":"读调用链和现有类型 → 草拟类型、签名与模块边界 → 选定结构后再实现；争议大时交给 arena。"},{"id":"pstack/arena","repo":"pstack","name":"arena","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/arena/SKILL.md","phase":"设计","title":"让候选方案接受同一评审","problem":"非平凡设计太早选定第一版，会失去比较可行方案的机会。","idea":"让候选独立完成同一任务，预先定可评分标准，交叉评审后择优整合并验证。","when":"确有多个合理设计，且比较收益值得额外运行成本。","flow":"先写共同任务和评分标准 → 候选在独立位置产出 → 交叉评审 → 合并优点并复验。"},{"id":"pstack/automate-me","repo":"pstack","name":"automate-me","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/automate-me/SKILL.md","phase":"治理","title":"把工作偏好沉淀成个人模式","problem":"用户反复解释同样的工作节奏和判断标准，切换会话后还得重说。","idea":"把有行为影响的偏好整理为可调用的个人模式 Skill，保留具体触发条件。","when":"已积累多次相似纠正，想创建或刷新个人模式。","flow":"提供已有模式和代表性会话 → 核对真实偏好 → 更新个人模式 → 用代表性任务检查效果。"},{"id":"pstack/benchmark-checklist","repo":"pstack","name":"benchmark-checklist","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/benchmark-checklist/SKILL.md","phase":"验证","title":"审计性能数字","problem":"跑分可能来自缓存、限流、误测工作量或单次波动。","idea":"先搞清瓶颈和实验条件，再看重复性、错误与实际完成的工作。","when":"准备宣称延迟下降、吞吐提高或成本节省时。","flow":"写基线、负载和环境 → 重跑并核对错误与输出 → 保留方法和数据 → 报告适用范围。"},{"id":"pstack/blast-radius","repo":"pstack","name":"blast-radius","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/blast-radius/SKILL.md","phase":"验证","title":"确认改动会波及哪里","problem":"diff 很小也可能改变其它入口、调用方和共享状态。","idea":"沿实际依赖追踪影响，并找出能通过运行确认的关键安全条件。","when":"共享接口、迁移、外部可见行为或高风险小改动交付前。","flow":"从 diff 和契约出发 → 列受影响路径 → 在匹配入口运行证据检查 → 带风险范围进入评审。"},{"id":"pstack/bro","repo":"pstack","name":"bro","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/bro/SKILL.md","phase":"交接","title":"把上一段话说成人话","problem":"模型上一段回复术语太密，用户一时跟不上。","idea":"用简明语言重述已有信息，保留对决策有用的细节。","when":"进度汇报或技术解释已经给出，读起来仍费劲。","flow":"先拿到原说明或进度 → 调用 bro 重述 → 根据同一事实继续追问或决策。"},{"id":"pstack/correct","repo":"pstack","name":"correct","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md","phase":"治理","title":"用工程约束防止复发","problem":"Agent 被纠正后又犯同类错误，提醒写得越来越多。","idea":"优先从架构消除错误路径，再用类型、Lint、CI 或测试约束，判断留给文字。","when":"同类错误反复出现，有真实旧案例可复验。","flow":"读历史错误和评审 → 选择最高层可执行约束 → 用旧错误证明检查会失败 → 记录生效位置。"},{"id":"pstack/create-formal-verification-skill","repo":"pstack","name":"create-formal-verification-skill","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-formal-verification-skill/SKILL.md","phase":"验证","title":"为关键不变量建可复跑证明","problem":"并发、重试和状态机的少数危险轨迹很难靠手写例子覆盖。","idea":"选择代价高而难测的性质，明确模型边界，证明检查能抓住故意破坏的变体。","when":"竞争条件、严格不变量或输入空间难以枚举时。","flow":"选一条性质 → 选适合的模型检查或证明工具 → 跑通过和失败变体 → 保存命令、边界、来源与同步点。"},{"id":"pstack/create-verification-skill","repo":"pstack","name":"create-verification-skill","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md","phase":"验证","title":"把真实验收变成项目 Skill","problem":"每次改动都重新猜如何启动、操作和留证，编译结果容易被当成功能证据。","idea":"从用户真实入口反推可运行的验收步骤，优先复用仓库现有驱动工具。","when":"项目要持续迭代，却缺少稳定的 UI、CLI 或服务验收入口。","flow":"查启动方式、真实入口和证据 → 写 Launch、Doctor、Drive、Evidence、Cleanup 与功能索引 → 跑一遍再交付。"},{"id":"pstack/figure-it-out","repo":"pstack","name":"figure-it-out","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/figure-it-out/SKILL.md","phase":"设计","title":"给大任务定可审计流程","problem":"跨模块迁移或长任务没有现成 playbook，难以判断推进和结束条件。","idea":"先确定可证伪的完成条件和证据，再按风险拆阶段并留下决策记录。","when":"难题跨多个系统、需多阶段推进、或准备无人值守运行。","flow":"写范围、基线和失败条件 → 先解决高风险未知 → 每阶段验收 → 用决策记录收尾。"},{"id":"pstack/how","repo":"pstack","name":"how","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/how/SKILL.md","phase":"对齐","title":"追清现有代码怎么跑","problem":"读者需要理解调用链、职责和变更落点，代码路径不直观。","idea":"沿真实实现建立可供维护者使用的运行模型。","when":"接手陌生代码、要找功能入口或模块归属。","flow":"从入口、状态和调用方追踪 → 输出行为与归属 → 用于制定阅读计划或找改动点。"},{"id":"pstack/in-your-own-words","repo":"pstack","name":"in-your-own-words","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md","phase":"对齐","title":"复述目标和待解问题","problem":"双方看似同意，Agent 对目标或问题的理解可能有偏差。","idea":"复述让隐性假设在动工前显形。","when":"刚用自然语言描述完需求、需要检查对齐时。","flow":"给原始需求 → 让 Agent 用自己的话复述 → 修正偏差 → 进入设计。需要核对技术路线时明确加上该要求。"},{"id":"pstack/interrogate","repo":"pstack","name":"interrogate","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/interrogate/SKILL.md","phase":"验证","title":"用可复现反例挑战改动","problem":"方案或 diff 可能有盲区，理论担忧容易淹没真实问题。","idea":"对抗式审查用失败测试、脚本或探针举证，主 Agent 复跑保留成立的发现。","when":"重要方案存在争议，或改动临近交付且值得做对抗审查。","flow":"明确意图和范围 → 独立尝试找反例 → 复跑命令和输出 → 按真实根因归并。"},{"id":"pstack/ketchup-video","repo":"pstack","name":"ketchup-video","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/ketchup-video/SKILL.md","phase":"交接","title":"用短视频追上项目进展","problem":"回到长会话时需要快速理解进展及待拍板事项。","idea":"把进展、证据和待决定事项压缩成短字幕幻灯片视频。","when":"需要异步、可视化的会话简报，且有相应呈现能力。","flow":"以最后阅读点为基准 → 提炼变化和待决定事项 → 生成短视频及文字待办。"},{"id":"pstack/ketchup","repo":"pstack","name":"ketchup","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/ketchup/SKILL.md","phase":"交接","title":"补齐离开期间的进展","problem":"会话已推进多轮，用户难定位新增决定和未处理事项。","idea":"按增量汇报，以浅白文字和小图把决策材料带全。","when":"离开一段时间后回来，需要快速恢复状态。","flow":"定位上次已知状态 → 摘要变化和证据 → 列出可直接决定的事项。"},{"id":"pstack/maintain-formal-verification-skill","repo":"pstack","name":"maintain-formal-verification-skill","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/maintain-formal-verification-skill/SKILL.md","phase":"治理","title":"让证明与新代码保持同步","problem":"被验证的代码变了，模型、假设和同步点可能已经过时。","idea":"沿提交历史找影响，把形式化模型和反例映射重新对回实现。","when":"正式验证覆盖的函数、事务或状态转换发生变化后。","flow":"核对记录的提交和受影响代码 → 更新模型及证明 → 复跑验证 → 更新覆盖与同步点。"},{"id":"pstack/maintain-verification-skill","repo":"pstack","name":"maintain-verification-skill","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/maintain-verification-skill/SKILL.md","phase":"治理","title":"更新项目验收手册","problem":"页面入口、选择器和功能流程变化后，旧的功能索引会漂移。","idea":"让功能地图以当前源码、现有入口和实际运行结果为准。","when":"发布新功能、重构入口，或验收脚本开始失效时。","flow":"对照功能地图与仓库 → 更新操作路径和证据 → 从真实入口抽查 → 保存有效脚本。"},{"id":"pstack/make-bot-ui","repo":"pstack","name":"make-bot-ui","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/make-bot-ui/SKILL.md","phase":"实施","title":"为 Grok Bot 做外部操作页","problem":"需要让页面、仪表盘或按钮把用户动作传给 Grok Bot。","idea":"由服务端中转用户动作到 Bot 的 webhook，发送凭证留在服务端。","when":"明确要做一个唤醒 Grok Bot 的自定义页面，项目具备相应集成条件。","flow":"定义动作和交互 → 配 Bot 与服务端回调 → 在页面走一次真实操作 → 核对预期执行结果。"},{"id":"pstack/no-comments","repo":"pstack","name":"no-comments","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-comments/SKILL.md","phase":"治理","title":"审查注释是否值得留","problem":"注释可能复述代码、掩盖复杂实现，或把约束留在不可执行的文字里。","idea":"用专门审查找出可删除和可编码的注释，保留有真实价值的原因。","when":"diff 含大量新注释，或交付前要清理注释质量。","flow":"审查注释与代码关系 → 验证仍成立的约束 → 删除冗余或把约束转成检查。"},{"id":"pstack/no-prose","repo":"pstack","name":"no-prose","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-prose/SKILL.md","phase":"治理","title":"给 Agent 文档做消融","problem":"AGENTS.md、规则和架构文字会累积，重述、冲突和无效提示难识别。","idea":"先把可强制执行的要求写进代码和检查，再通过盲测评估剩余文字。","when":"Agent 指令越来越长，或打算精简规则和 Skills 时。","flow":"盘点文字 → 找已有或新增的可执行约束 → 验证旧错误 → 用真实任务对照保留文本的价值。"},{"id":"pstack/poteto-help","repo":"pstack","name":"poteto-help","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-help/SKILL.md","phase":"对齐","title":"选对 pstack 的入口","problem":"知道问题但不知道该用哪个命令、流程或原则。","idea":"先定位用户处于安装、使用、排障还是定制，再从对应源码回答。","when":"刚接触 pstack、遇到异常或不知道 Skill 名称。","flow":"描述任务和限制 → 选出合适 Skill 或 playbook → 用返回的提示启动实际任务。"},{"id":"pstack/poteto-mode","repo":"pstack","name":"poteto-mode","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/SKILL.md","phase":"实施","title":"按任务编排 pstack 工作流","problem":"非平凡任务容易一口气写完，遗漏对齐、检查和交付证据。","idea":"复述目标后按任务选 playbook，按条件读取专项 Skill，主 Agent 拥有最终结果。","when":"希望 Agent 用可验证步骤处理功能、修复、重构或长任务。","flow":"给目标、完成条件和证据要求 → 选 playbook 并放入待办 → 调用专项 Skill → 验收交付。"},{"id":"pstack/principle-attack-the-premise","repo":"pstack","name":"principle-attack-the-premise","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-attack-the-premise/SKILL.md","phase":"验证","title":"先验证共同前提","problem":"多个修法过不了同一道检查，但它们都建立在同一个未验证假设上。","idea":"实验证伪共享前提，可一次排除整组无效方案。","when":"同一前提下至少两次修复失败。","flow":"把共用假设写成可观察断言 → 跑区分性试验 → 保留或换掉前提后再修。"},{"id":"pstack/principle-boundary-discipline","repo":"pstack","name":"principle-boundary-discipline","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-boundary-discipline/SKILL.md","phase":"设计","title":"把校验集中到系统入口","problem":"输入校验和错误映射散落在内部逻辑，可信与不可信数据难区分。","idea":"在系统边界解析、验证和转换，内部逻辑使用已建立的类型约束。","when":"接外部数据、框架适配器或跨层错误交付。","flow":"标出网络、CLI 或存储入口 → 在入口解析和报错 → 用类型连接内部 → 测合法及非法输入。"},{"id":"pstack/principle-build-the-lever","repo":"pstack","name":"principle-build-the-lever","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-build-the-lever/SKILL.md","phase":"实施","title":"留下别人能重跑的工具","problem":"手工批量改动或一次性检查难复现，评审也无法验证过程。","idea":"把重复执行或证明工作变成脚本、生成器、codemod 等可复用产物。","when":"批量修改、迁移或分析有可程序化的重复动作。","flow":"记录输入、转换与判据 → 写最小可重跑工具 → 保存运行命令和结果。"},{"id":"pstack/principle-encode-lessons-in-structure","repo":"pstack","name":"principle-encode-lessons-in-structure","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-encode-lessons-in-structure/SKILL.md","phase":"治理","title":"把重复提醒写进结构","problem":"同一要求屡次写进提示词，能否执行仍依赖 Agent 记得。","idea":"可机械判断的教训交给类型、Lint、元数据、运行时校验或脚本。","when":"第二次写同一条指令，或者看见同一种重复纠正。","flow":"拿真实反例试约束 → 检查正确版本通过 → 更新文字指向唯一的执行来源。"},{"id":"pstack/principle-exhaust-the-design-space","repo":"pstack","name":"principle-exhaust-the-design-space","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-exhaust-the-design-space/SKILL.md","phase":"设计","title":"并排试几种交互或架构","problem":"新设计缺少先例，第一种可行方案容易被误当最佳。","idea":"让 2–3 种差异明显的最小原型回答同一具体决策问题。","when":"交互靠手感判断、架构有多种可行形状，且原型能缩小分歧。","flow":"定义决策和比较标准 → 在独立空间做原型 → 用同样的动作或数据比较 → 选择可交付方向。"},{"id":"pstack/principle-experience-first","repo":"pstack","name":"principle-experience-first","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-experience-first/SKILL.md","phase":"设计","title":"从用户体验决定技术取舍","problem":"实现便利可能把等待、复杂操作或失败成本转嫁给用户。","idea":"用用户一次任务走完的实际体验衡量范围和方案。","when":"画交互、选边界条件，或产品体验与实现便利有分歧。","flow":"写用户步骤及阻塞 → 观察不同方案 → 按体验选路径 → 再安排实现细节。"},{"id":"pstack/principle-explain-the-number","repo":"pstack","name":"principle-explain-the-number","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-explain-the-number/SKILL.md","phase":"验证","title":"说明指标测到了什么","problem":"单个数字无法说明速度变化是否来自真实工作、数据或环境。","idea":"先把指标的工作量和瓶颈说清，再对照可复测证据。","when":"看到性能、吞吐、延迟、评测或成本的变动。","flow":"定义一次样本和限制 → 控制变量并重复运行 → 解释变化及适用范围。"},{"id":"pstack/principle-fix-root-causes","repo":"pstack","name":"principle-fix-root-causes","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-fix-root-causes/SKILL.md","phase":"验证","title":"定位第一个错误状态","problem":"症状处加一道防护可能只把更早的数据或状态错误藏起来。","idea":"沿运行证据追到系统首次偏离契约的位置，再修那个机制。","when":"修 Bug 或发现补丁反复压制同一类症状。","flow":"可复现地触发症状 → 回溯状态和调用 → 修第一个错误 → 用原入口验证。"},{"id":"pstack/principle-foundational-thinking","repo":"pstack","name":"principle-foundational-thinking","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-foundational-thinking/SKILL.md","phase":"设计","title":"先定类型、数据和共享状态","problem":"逻辑先落地后，数据布局和并发边界很难改。","idea":"先确定基础类型、数据结构、互相共享的资源和搭建顺序。","when":"开始跨模块新功能、状态模型或并发路径。","flow":"列状态和所有者 → 选结构与先决工作 → 先铺基础，再添加行为和验收。"},{"id":"pstack/principle-guard-the-context-window","repo":"pstack","name":"principle-guard-the-context-window","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-guard-the-context-window/SKILL.md","phase":"交接","title":"把重读取和大输出移出主上下文","problem":"长日志、重复读取和多路探索挤走目标与关键决定。","idea":"主会话只保留决策和可回查摘要，批量工作交给独立上下文。","when":"探索结果很多、并行分支多，或主会话快到上下文上限。","flow":"写清任务和来源指针 → 在独立上下文读取 → 回收结论、证据路径和待决项。"},{"id":"pstack/principle-laziness-protocol","repo":"pstack","name":"principle-laziness-protocol","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-laziness-protocol/SKILL.md","phase":"设计","title":"用最小改动解决实际问题","problem":"修小问题顺手加层、接线或抽象，读者承担更多维护成本。","idea":"优先检查能否删除、复用或缩小改动，再判断新增结构是否有实际收益。","when":"已有解法却准备增加通用层，或重构 diff 持续扩大。","flow":"定义最小目标 → 试简单方案或删除 → 验证原契约和新目标 → 保留最小有效改动。"},{"id":"pstack/principle-make-operations-idempotent","repo":"pstack","name":"principle-make-operations-idempotent","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-make-operations-idempotent/SKILL.md","phase":"设计","title":"让重试收敛到同一状态","problem":"崩溃或重复消息可能造成重复插入、扣减或通知。","idea":"围绕稳定标识和持久状态设计可重入步骤，多次运行收敛到同一个结果。","when":"命令、消费任务或迁移可能失败后重试或并发执行。","flow":"定义同一次操作的身份 → 设计持久检查或事务 → 测重复、部分失败和恢复。"},{"id":"pstack/principle-migrate-callers-then-delete-legacy-apis","repo":"pstack","name":"principle-migrate-callers-then-delete-legacy-apis","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md","phase":"实施","title":"迁完调用方后删除旧接口","problem":"新旧内部接口长期并行，调用方和维护者都不知道哪条路径有效。","idea":"先查清所有调用方，完成有验证的迁移，再消除历史入口。","when":"替换自有内部 API，调用方可在同一轮迁移时。","flow":"列调用方 → 迁移并逐项验证 → 删除旧入口 → 搜索残留引用和测试路径。"},{"id":"pstack/principle-minimize-reader-load","repo":"pstack","name":"principle-minimize-reader-load","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-minimize-reader-load/SKILL.md","phase":"设计","title":"减少理解代码的跳转和隐含状态","problem":"读者为一个问题跨多层薄封装、重复条件或隐式可变状态。","idea":"用读者从问题到答案的路径评估复杂度，集中需要一起理解的内容。","when":"评审复杂 diff 或重构难追踪模块。","flow":"从常见问题追路径 → 标记无收益的一次性封装和共享状态 → 精简后对照行为验证。"},{"id":"pstack/principle-model-the-domain","repo":"pstack","name":"principle-model-the-domain","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-model-the-domain/SKILL.md","phase":"设计","title":"用结构表达业务规则","problem":"分散布尔值、条件和形状假设会让业务状态彼此矛盾。","idea":"以状态机、类型、表、注册表或合适集合表达真正领域关系。","when":"状态多、分支不断增加、规则跨文件重复。","flow":"梳理允许状态和转换 → 选择贴合领域的结构 → 从公开行为验证边界条件。"},{"id":"pstack/principle-never-block-on-the-human","repo":"pstack","name":"principle-never-block-on-the-human","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-never-block-on-the-human/SKILL.md","phase":"交接","title":"可逆问题让 Agent 先推进","problem":"频繁询问日常执行选择会打断用户并让任务停摆。","idea":"根据已知目标做可逆判断并保留说明，产品和不可逆操作由人控制。","when":"阻塞点是低风险、易回滚的执行选择。","flow":"记录合理假设 → 执行并验证 → 交付时说明选择；重要不可逆操作走既有确认流程。"},{"id":"pstack/principle-outcome-oriented-execution","repo":"pstack","name":"principle-outcome-oriented-execution","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-outcome-oriented-execution/SKILL.md","phase":"实施","title":"让迁移阶段朝目标收敛","problem":"重写过程容易为了过渡形态留下长期维护成本。","idea":"以可验收的目标结构组织阶段，清楚定义每一阶段结束时的状态。","when":"有明确终态的迁移、重构或多阶段计划。","flow":"固定目标和边界 → 分阶段验收 → 在适当阶段移除过渡状态 → 对真实入口做最终检查。"},{"id":"pstack/principle-prove-it-works","repo":"pstack","name":"principle-prove-it-works","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-prove-it-works/SKILL.md","phase":"验证","title":"用真实产物证明完成","problem":"编译、代理自报或缓存结果被误当成用户功能可用。","idea":"用实际操作、实际值和可复现检查证明交付行为。","when":"任何任务准备宣布完成前。","flow":"选与交付物匹配的入口 → 跑出可观察结果 → 留命令和证据供复跑。"},{"id":"pstack/principle-redesign-from-first-principles","repo":"pstack","name":"principle-redesign-from-first-principles","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-redesign-from-first-principles/SKILL.md","phase":"设计","title":"让新要求融入原设计","problem":"既有结构反复用例外承接一个已经成为主流程的需求。","idea":"把新要求视作基础约束，重新检查整体职责和类型，再选择最小迁移路线。","when":"同一根因催生多个绕行或兼容分支。","flow":"列旧约束、新约束和不变量 → 草拟如果今天从零设计的结构 → 选择安全迁移单位。"},{"id":"pstack/principle-separate-before-serializing-shared-state","repo":"pstack","name":"principle-separate-before-serializing-shared-state","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md","phase":"设计","title":"先拆共享写入再决定串行","problem":"多个工作者改同一文件、分支或对象，导致锁、冲突或相互覆盖。","idea":"能拆的状态先拆，只有真共享不变量才需要串行化。","when":"要并发处理相邻代码或写同一资源。","flow":"标出共享写入 → 分 worktree、分资源或定所有者 → 对无法分离的步骤安排顺序和验收。"},{"id":"pstack/principle-sequence-verifiable-units","repo":"pstack","name":"principle-sequence-verifiable-units","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-sequence-verifiable-units/SKILL.md","phase":"实施","title":"让每个阶段都能验证","problem":"大改动攒到末尾才检查，回归来源难定位，每个提交难独立审查。","idea":"把工作顺序安排成小而可检验的单元，每个阶段都能给证据。","when":"迁移、连续修复或想拆出可审查的提交。","flow":"定义各单位的行为与检查 → 验完一个再进入下一个 → 让提交顺序体现验证逻辑。"},{"id":"pstack/principle-subtract-before-you-add","repo":"pstack","name":"principle-subtract-before-you-add","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-subtract-before-you-add/SKILL.md","phase":"实施","title":"先移除旧负担再增加结构","problem":"新方案叠在废代码、重复验证和仅剩一个调用方的包装上。","idea":"先去掉确认无用的结构，让新设计在更简单的基础上落地。","when":"已有死路径、冗余约束或一次性封装，且要继续新增行为。","flow":"用调用方与历史验证能删除 → 去除旧复杂度并验收 → 在简化后的结构补需求。"},{"id":"pstack/principle-test-behavior-not-implementation","repo":"pstack","name":"principle-test-behavior-not-implementation","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-test-behavior-not-implementation/SKILL.md","phase":"验证","title":"测试公开行为","problem":"内部实现一换，功能保持正确却有许多测试失败。","idea":"测试以调用方可观察的行为为契约，对内部实现保留演进空间。","when":"新增、改写或审查测试。","flow":"从公开入口给输入 → 断言可观察结果 → 在不改行为的重构后确认测试仍有效。"},{"id":"pstack/principle-type-system-discipline","repo":"pstack","name":"principle-type-system-discipline","scope":"principle","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-type-system-discipline/SKILL.md","phase":"设计","title":"让类型拒绝非法状态","problem":"所有状态都能用同一个宽类型表示，错误拖到运行时才发现。","idea":"用明确类型表示不同状态和标识，在系统入口解析外部值。","when":"设计类型、函数签名或跨层数据边界。","flow":"列合法状态 → 收紧类型与入口解析 → 用真实非法输入或编译检查证明防线有效。"},{"id":"pstack/recall","repo":"pstack","name":"recall","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/recall/SKILL.md","phase":"交接","title":"恢复最近工作上下文","problem":"切换会话后，重要决定、在途改动和外部记录分散。","idea":"从历史会话、实时状态和共享记录恢复有证据的状态。","when":"接手旧分支、长间隔回到项目或找回最近决策。","flow":"指定主题和时间范围 → 查对话、仓库和相关记录 → 列已知、待核与下一步。"},{"id":"pstack/reflect","repo":"pstack","name":"reflect","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reflect/SKILL.md","phase":"治理","title":"从会话错误修进已有 Skill","problem":"经验停留在一段聊天，后续 Agent 仍会走同样的弯路。","idea":"把本次会话中持久有效的教训映射到具体已有 Skill，能自动执行的发现另行记录。","when":"一次长任务结束，发现原有 Skill 的触发条件或步骤有缺口。","flow":"读会话证据 → 找负责的 Skill 并提案 → 获批后编辑本地副本 → 用代表性输入校对。"},{"id":"pstack/reframe","repo":"pstack","name":"reframe","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md","phase":"对齐","title":"借专业语言精确定义需求","problem":"知道想要的体验，却找不到词区分几个相似的问题。","idea":"从原始上下文找最能改变实现的术语，核对真实案例，也借邻域概念。","when":"需求模糊主要因为缺词，或要学陌生领域的表达。","flow":"给原始描述和代码 → 区分可能的问题 → 核验术语与类比 → 拿改写稿进入设计或 sharpen。"},{"id":"pstack/setup-pstack","repo":"pstack","name":"setup-pstack","scope":"standard","manual":false,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/setup-pstack/SKILL.md","phase":"治理","title":"为 pstack 配置执行角色","problem":"多角色流程的模型、预算和并行成本没有适合项目的设置。","idea":"把可选模型能力映射到实现、审查、验证等角色。","when":"首次使用或需要调整角色和推理预算。","flow":"检查可用模型 → 配置角色和预算 → 用一项代表性任务验证分工。"},{"id":"pstack/sharpen","repo":"pstack","name":"sharpen","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/sharpen/SKILL.md","phase":"对齐","title":"把任务描述做深","problem":"提示词只给结论，缺少专家手法、一手材料和客观验收。","idea":"用一手材料、方法、外部验证和可实验的决策补齐工作说明。","when":"范围清楚，但需要提高技术深度和可检验性。","flow":"给现有提示 → 补关键步骤、工具和判据 → 输出改写稿 → 另行启动执行并保留产品选择。"},{"id":"pstack/show-me-your-work","repo":"pstack","name":"show-me-your-work","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/show-me-your-work/SKILL.md","phase":"交接","title":"保留长任务的决策证据","problem":"无人值守工作结束后，很难追查 Agent 为什么选择某条路线。","idea":"逐条记录决定、当时看到的证据及取舍，产出可审计日志。","when":"长任务、多阶段迁移或人暂时离开。","flow":"启动时建决策日志 → 每次关键分歧及时写证据 → 交付时关联改动和待确认事项。"},{"id":"pstack/statechart","repo":"pstack","name":"statechart","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/statechart/SKILL.md","phase":"验证","title":"把形式化结果读成状态路径","problem":"TLA+ 反例或 Lean 证明结果，团队难直接定位业务状态。","idea":"用模型检查或证明结果还原短路径，再以 Mermaid 展示状态关系。","when":"已经有模型或证明，要解释通过条件、反例或状态转换。","flow":"运行支持的形式化工具 → 找最短反例或状态路径 → 画图并回连真实代码。"},{"id":"pstack/swarm","repo":"pstack","name":"swarm","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/swarm/SKILL.md","phase":"实施","title":"并行覆盖独立任务","problem":"顺序探索多个相互独立的部分会拉长时间；共享输出容易互相覆盖。","idea":"先定义验收和并行形态，每个工作者独立交付，集中复核证据。","when":"任务可分片，或要让多个尝试覆盖同一问题。","flow":"写完成条件和切片 → 隔离输出并分发 → 汇总通过、发现和卡点 → 主 Agent 复核。"},{"id":"pstack/tdd","repo":"pstack","name":"tdd","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/tdd/SKILL.md","phase":"验证","title":"先复现能低成本捕捉的 Bug","problem":"先改代码再补测试，可能测不到原来错误。","idea":"用窄小的回归测试锁定外部行为，看到失败后只改到通过。","when":"明确要求测试优先，或 Bug 有便宜、稳定的本地测试路径。","flow":"写最小失败测试 → 确认失败原因 → 进行最小修复 → 重跑同一检查；代价过高时用可执行复现替代。"},{"id":"pstack/teach","repo":"pstack","name":"teach","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/teach/SKILL.md","phase":"交接","title":"解释一项工作的行为和来历","problem":"读者接手改动却不知道代码怎么跑、历史上为何这么选。","idea":"结合 how 的运行模型与 why 的历史证据，建立可迁移的理解。","when":"希望理解陌生子系统、决策或刚完成的改动。","flow":"明确读者和主题 → 跟代码与历史来源 → 用清晰实例解释行为、原因和权衡。"},{"id":"pstack/technical-writing","repo":"pstack","name":"technical-writing","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/technical-writing/SKILL.md","phase":"交接","title":"写可执行、好扫描的技术文档","problem":"文档混合教程、解释、参考，读者难定位行动或查值。","idea":"按文档用途组织内容，以清晰句子和稳定术语降低读者负担。","when":"写开发文档、操作说明、PR 正文或交付材料。","flow":"先确认受众与文档类型 → 从真实命令和结果写起 → 检查读者能否按文档操作。"},{"id":"pstack/typescript-best-practices","repo":"pstack","name":"typescript-best-practices","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/typescript-best-practices/SKILL.md","phase":"实施","title":"用 TypeScript 表达可靠约束","problem":"类型写法、断言和宽泛接口可能掩盖非法数据。","idea":"在 TypeScript 实现处结合可靠类型、自描述签名和现有仓库约定。","when":"读取、编辑或审查 `.ts`、`.tsx` 文件。","flow":"读本地类型和规范 → 在真实边界表达约束 → 类型检查和相关行为验证。"},{"id":"pstack/unslop","repo":"pstack","name":"unslop","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/unslop/SKILL.md","phase":"交接","title":"去掉技术写作里的套话","problem":"回复、文档或 PR 堆修饰、重复结论，证据与行动被埋住。","idea":"用具体事实、动词和证据写清楚，删除空泛修辞。","when":"技术交付要发给他人，原稿话多但信息少。","flow":"保留事实和作者意图 → 删重复与抽象套话 → 对照原始结果校对。"},{"id":"pstack/why","repo":"pstack","name":"why","scope":"standard","manual":true,"source":"https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/why/SKILL.md","phase":"对齐","title":"从历史记录找决策原因","problem":"代码能说明目前怎样运行，无法单靠实现确认当初的选择原因。","idea":"优先读取引入和修改它的提交、PR 与作者明确解释，标注推断。","when":"追溯设计动机、回归、阈值或技术取舍。","flow":"固定询问对象 → 跟提交和 PR 历史 → 引证作者理由 → 区分有记录的结论与推断。"},{"id":"matt/ask-matt","repo":"matt","name":"ask-matt","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/ask-matt/SKILL.md","phase":"对齐","title":"在 Matt 的流程里选入口","problem":"Skill 数量多，任务可能从模糊需求、Bug、积压或架构摩擦切入。","idea":"用清晰的分支选择流程，根据任务规模保留或跳过规格、拆票与交接。","when":"知道要做的事，但不知道如何在这套工具里开始。","flow":"提供目标、当前资料和会话规模 → 阅读相应 Skill → 选实际入口并确认下一步。"},{"id":"matt/code-review","repo":"matt","name":"code-review","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/code-review/SKILL.md","phase":"验证","title":"分开查代码标准与需求","problem":"代码符合规范仍可能做偏，符合需求也可能破坏仓库约定。","idea":"用独立上下文按 Standards 和 Spec 两个维度审同一份 diff。","when":"实现结束后准备交付，或单独审查分支。","flow":"固定 diff 基准 → 找原规格和仓库约定 → 独立评审 → 分别报告违规和漏做、做偏、超范围。"},{"id":"matt/codebase-design","repo":"matt","name":"codebase-design","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/codebase-design/SKILL.md","phase":"设计","title":"设计小接口的深模块","problem":"薄抽象把复杂度暴露给调用方，测试也必须知道内部步骤。","idea":"模块深度体现为少量调用知识能获得较多能力，变化集中在模块内部。","when":"设计接口、决定测试入口，或重组难测的模块。","flow":"先写调用方必须知道的事实 → 用删除测试分析现有包装 → 比较接口与测试成本 → 选可验证边界。"},{"id":"matt/diagnosing-bugs","repo":"matt","name":"diagnosing-bugs","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/diagnosing-bugs/SKILL.md","phase":"验证","title":"先建能变红的调试回路","problem":"只看代码猜原因，会被第一个似是而非的解释锚定。","idea":"先造快速、可重跑并能捕捉用户确切症状的信号，再最小化与证伪。","when":"难复现 Bug、偶发失败或性能回归。","flow":"跑出同症状失败 → 缩小复现 → 排序多个可证伪假设 → 单变量探查 → 修复并留回归证据。"},{"id":"matt/domain-modeling","repo":"matt","name":"domain-modeling","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/domain-modeling/SKILL.md","phase":"对齐","title":"把领域语言留在项目里","problem":"用户与代码用同一词指不同对象，换会话后误解重复出现。","idea":"用具体场景冲击术语，核对实现，确认后即时写入 GLOSSARY.md；难逆转的取舍考虑 ADR。","when":"有同义词冲突、含糊词、业务边界变化或待记的重决策。","flow":"读词汇表、代码和 ADR → 验证具体边界 → 更新统一术语 → 把真正重要的取舍写入 ADR。"},{"id":"matt/grill-with-docs","repo":"matt","name":"grill-with-docs","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/grill-with-docs/SKILL.md","phase":"对齐","title":"访谈时同步项目知识","problem":"一轮深问解决了当前分歧，但下一个 Agent 恢复不到术语与决策。","idea":"组合 grilling 和 domain-modeling，让访谈在仓库留下术语与架构决策。","when":"有代码仓库，需求尚未定型，且涉及已有领域语言。","flow":"给初步想法 → 从代码查事实并按轮提问 → 更新词汇及必要 ADR → 确认后进入规格或实现。"},{"id":"matt/implement-spec","repo":"matt","name":"implement-spec","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/implement-spec/SKILL.md","phase":"实施","title":"按依赖图交付整份规格","problem":"多票工作逐张手驱成本高，盲目并行又容易争用或提前开票。","idea":"先找所有阻塞已完成的票，在独立工作树实现，再汇入同一集成分支。","when":"已有规格和依赖完整的工单，希望一次编排整包实现。","flow":"读规格和任务图 → 并行执行就绪票 → 合并解锁后续 → 在集成分支上做双轴评审。"},{"id":"matt/implement","repo":"matt","name":"implement","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/implement/SKILL.md","phase":"实施","title":"从规格或单票推进到可评审改动","problem":"文字规格已有，Agent 需要把它变成经过测试的实现。","idea":"在约定测试边界上做小切片，定期检查，最后以统一的代码评审收口。","when":"一个会话能完成任务，或从拆好的工单中拿一张。","flow":"读票与规格 → 在已约定接口跑 TDD → 定期跑类型和单测 → 跑全套测试并执行 code-review。"},{"id":"matt/improve-codebase-architecture","repo":"matt","name":"improve-codebase-architecture","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/improve-codebase-architecture/SKILL.md","phase":"设计","title":"找值得做的架构改进","problem":"改动热点经常难懂、难测，直接改全仓会放大成本。","idea":"优先调查常改区域，用模块深度、可测性、修改集中程度解释改进候选。","when":"要做架构体检，尤其同一热点反复难改。","flow":"从近期提交或指定范围取证 → 生成含前后对照的 HTML 候选报告 → 用户选项后再 grilling。"},{"id":"matt/pr","repo":"matt","name":"pr","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/pr/SKILL.md","phase":"交接","title":"让评审者看到改动与合并风险","problem":"PR 写成文件清单，接手的人看不出真实变化、证据和回滚成本。","idea":"用最小必要视觉说明和前后证据覆盖效果，明确变更可逆性与波及面。","when":"写或更新 PR 正文。","flow":"提炼用户可见变化 → 附真实前后证据 → 说明可逆性和影响面 → 保留关闭工单引用。"},{"id":"matt/prototype","repo":"matt","name":"prototype","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/prototype/SKILL.md","phase":"设计","title":"用可丢弃代码回答设计问题","problem":"状态行为或 UI 体验只在聊天里想象，分歧难落定。","idea":"由要解决的问题决定制品，逻辑用轻量可运行演示，UI 用可切换的差异方案。","when":"需求有一个明确但需跑起来才能判断的分歧。","flow":"写问题 → 做临时可运行原型并呈现真实状态 → 留证据和结论 → 把有效决定写回规格。"},{"id":"matt/research","repo":"matt","name":"research","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/research/SKILL.md","phase":"对齐","title":"查一手资料并给下个会话引用","problem":"技术结论分散在不可靠摘要里，多个会话不断重查。","idea":"用可信的一手来源调查一条清楚的问题，输出有引用的可复用研究笔记。","when":"不确定的实际框架行为、外部约束或选型证据影响下一步。","flow":"固定问题和范围 → 读取官方源码或文档 → 写带引用的 Markdown → 把路径交给相关工单或决策。"},{"id":"matt/retro","repo":"matt","name":"retro","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/retro/SKILL.md","phase":"治理","title":"复盘 Agent 的工作环境","problem":"同一次开发里出现找文件、取不到信息、工具重试或晚发现错误的摩擦。","idea":"优先改环境中的导航、自动检查与信息获取，让下次执行代价下降。","when":"任务结束后，尤其本次会话明显走弯路时。","flow":"读会话与仓库检查配置 → 找可预防的摩擦 → 按严重程度提出改进 → 将可机械判断的错误交给自动检查。"},{"id":"matt/setup-matt-pocock-skills","repo":"matt","name":"setup-matt-pocock-skills","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/setup-matt-pocock-skills/SKILL.md","phase":"治理","title":"为仓库接好工单和领域文档","problem":"规格、标签和术语表没有统一位置，各 Skill 无法可靠发现它们。","idea":"把 tracker、triage 标签和领域文档布局做成项目级指针。","when":"工程 Skills 第一次接入项目，或更换工单系统和文档结构。","flow":"确认 tracker 和本地约定 → 配置标签与路径 → 用规格或拆票流程验证可发现性。"},{"id":"matt/tdd","repo":"matt","name":"tdd","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md","phase":"验证","title":"一片行为一个红绿循环","problem":"先批量写测试或单测内部方法，容易锁定错误结构。","idea":"在约定公开接口上每次只写一个失败测试和通过它的最小实现；把重构安排到评审。","when":"开发新功能、修 Bug，且可约定能观测外部行为的测试边界。","flow":"先定测试入口与覆盖范围 → Red → 最小 Green → 进入下一片 → review 时审视重构。"},{"id":"matt/to-spec","repo":"matt","name":"to-spec","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-spec/SKILL.md","phase":"设计","title":"把已达成的共识固化为规格","problem":"对话决定散落，换上下文后开发者无法确认目标和边界。","idea":"把场景、用户故事、实现与测试决定汇总成规格，保留已同意的关键公开接口。","when":"需求已对齐，要跨会话交接或发布到工单系统。","flow":"读对话、仓库与术语 → 确认测试入口 → 写规格、范围和验证 → 发布到配置好的 tracker。"},{"id":"matt/to-tickets","repo":"matt","name":"to-tickets","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-tickets/SKILL.md","phase":"设计","title":"按可演示切片拆工单","problem":"按数据库、接口、页面横向分工，单张票无法展示用户价值，依赖也不清楚。","idea":"每张票走通一小段真实行为，并声明真正的阻塞关系，适合干净会话接手。","when":"规格已定、要拆分工或跨会话交付。","flow":"草拟纵向切片、验收和依赖 → 审粒度和阻塞 → 按依赖发布 → 从可开工票推进。"},{"id":"matt/triage","repo":"matt","name":"triage","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/triage/SKILL.md","phase":"对齐","title":"把外部报告推进到可决状态","problem":"外部 Bug、需求和 PR 混在一起，负责人不知道要补材料、验证还是交付。","idea":"依据可验证信息沿 triage 状态推进，保留角色、原因和需要的决定。","when":"清理外部进入的报告或 PR 积压。","flow":"读报告和仓库标签 → 验证事实与重复项 → 必要时追问 → 记录状态与可执行下一步。"},{"id":"matt/wayfinder","repo":"matt","name":"wayfinder","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/wayfinder/SKILL.md","phase":"设计","title":"给跨会话大任务做决策地图","problem":"大型项目连路线都没摸清，直接拆实现票会把未知伪装成计划。","idea":"以目标为中心记录待决问题和阻塞关系，逐一解决可答的决策。","when":"范围大且不确定性高，一个会话装不下全过程。","flow":"确定目标和地图 → 建决策票 → 一轮轮清理可解决问题 → 路线清楚后汇成规格。"},{"id":"matt/wizard","repo":"matt","name":"wizard","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/wizard/SKILL.md","phase":"实施","title":"引导人完成只能人工做的操作","problem":"提供凭证、点击外部控制台或一次性切换无法全由 Agent 执行。","idea":"用交互式脚本把人工动作、即时检查与恢复提示变成清楚步骤。","when":"需要人工完成账号、基础设施或一次性发布的部分动作。","flow":"列人工边界和前后状态 → 生成可运行向导 → 人完成关键操作 → 用脚本检查结果。"},{"id":"matt/chief-of-staff","repo":"matt","name":"chief-of-staff","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/chief-of-staff/SKILL.md","phase":"交接","title":"把跨会话委派沉淀到知识记录","problem":"独立执行者完成工作后，过程中的决定与教训没有跨会话延续。","idea":"用独立上下文处理委派，把真正可复用的知识写入有日期的 wiki。","when":"实验性使用多个会话持续管理同一批工作。","flow":"写清委派目标和来源 → 回收执行结果 → 更新有日期的知识记录和后续入口。"},{"id":"matt/claude-handoff","repo":"matt","name":"claude-handoff","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/claude-handoff/SKILL.md","phase":"交接","title":"将当前 Claude 会话交给新执行者","problem":"当前上下文累积了噪声，新执行者需要立即从要点继续。","idea":"针对 Claude 宿主将交接材料送给新的后台 Agent。","when":"在支持该能力的 Claude 环境中切换执行上下文。","flow":"整理目标、状态和资料入口 → 传给新的后台执行者 → 核对它接手的任务边界。"},{"id":"matt/loop-me","repo":"matt","name":"loop-me","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/loop-me/SKILL.md","phase":"设计","title":"访谈准备自动化的工作流","problem":"用户想建设工作流循环，但触发、输入输出和人工参与边界含糊。","idea":"从工作区和真实操作出发，先访谈并固定循环的规格。","when":"探索要自动化的重复工作，还没有清楚流程或停止条件。","flow":"读现有工作区 → 询问触发、状态和验收 → 形成可交接的工作流规格。"},{"id":"matt/perfect-docs","repo":"matt","name":"perfect-docs","scope":"experimental","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/perfect-docs/SKILL.md","phase":"交接","title":"设计库文档的目标结构","problem":"快速起步、概念、操作指南和参考内容互相重复，事实有多个来源。","idea":"给文档按读者意图分工，并为每个事实建立唯一归属。","when":"设计或系统审查开发库的文档站。","flow":"盘点读者任务和现有页面 → 确定 Quick Start、Learn、Guides、Reference 的归属 → 验证导航和引用。"},{"id":"matt/setup-ts-deep-modules","repo":"matt","name":"setup-ts-deep-modules","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/setup-ts-deep-modules/SKILL.md","phase":"治理","title":"约束 TypeScript 包的内部导入","problem":"调用方深层导入实现文件，包公开接口失去实际边界。","idea":"用依赖检查把内部目录隐藏到公开入口后，让架构约束可执行。","when":"多包 TypeScript 项目需要落实深模块界限。","flow":"盘点包公开入口和现有深层导入 → 配置 dependency-cruiser 约束 → 用违规导入确认规则生效。"},{"id":"matt/software-factory","repo":"matt","name":"software-factory","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/software-factory/SKILL.md","phase":"设计","title":"统一软件工厂的概念","problem":"讨论 Agent 工厂时，把任务、执行设施与外部服务混成一件事。","idea":"先统一设计语言和职责，明确任务与依赖服务间的连接。","when":"设计软件工厂、任务运行环境或讨论系统边界。","flow":"画任务和依赖服务 → 对照共享词汇说清各角色 → 用术语改写设计决策。"},{"id":"matt/writing-beats","repo":"matt","name":"writing-beats","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/writing-beats/SKILL.md","phase":"交接","title":"把素材排成叙事段落","problem":"已有事实与例子，读者理解的次序仍不清楚。","idea":"按信息依赖安排每个叙事节拍，术语先解释再依赖。","when":"素材已收集，准备决定一篇内容的阅读路径。","flow":"提取可用素材 → 排出主线节拍 → 检查先决概念 → 交给具体段落写作。"},{"id":"matt/writing-fragments","repo":"matt","name":"writing-fragments","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/writing-fragments/SKILL.md","phase":"交接","title":"先挖出可用写作素材","problem":"过早决定文章结构，访谈和零散材料里有价值的内容容易丢。","idea":"先探索、捕捉原始片段和例子，把结构选择留到素材足够以后。","when":"已有原料却还看不清文章中心，或需要从对话提炼素材。","flow":"阅读原材料 → 提取事实、例子和有张力的片段 → 再交给 writing-beats 或 writing-shape。"},{"id":"matt/writing-shape","repo":"matt","name":"writing-shape","scope":"experimental","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/in-progress/writing-shape/SKILL.md","phase":"交接","title":"把原料塑成完整文章","problem":"素材与主线已经有了，逐段写作仍可能断裂或跳跃。","idea":"按段落推进论点，让每段承担可说明的角色。","when":"收集与排序完成，需要可阅读的文章草稿。","flow":"选原料和阅读主线 → 按段落推进 → 检查衔接和证据 → 提供可编辑草稿。"},{"id":"matt/git-guardrails-claude-code","repo":"matt","name":"git-guardrails-claude-code","scope":"specific","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/misc/git-guardrails-claude-code/SKILL.md","phase":"治理","title":"给高影响 Git 操作设防线","problem":"Agent 可能执行会推送或丢失工作区数据的 Git 命令。","idea":"在 Claude Code 的工具执行前做确定性检查，阻止约定的高影响命令。","when":"明确要在 Claude Code 项目中加强 Git 操作防护。","flow":"与仓库规则核对命令范围 → 配置前置检查 → 用安全示例验证阻止与允许的路径。"},{"id":"matt/migrate-to-shoehorn","repo":"matt","name":"migrate-to-shoehorn","scope":"specific","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/misc/migrate-to-shoehorn/SKILL.md","phase":"实施","title":"收敛 TypeScript 测试里的宽断言","problem":"测试夹具靠宽泛 `as` 转型，真实类型约束被压掉。","idea":"在测试中用专门的夹具手法减少不透明断言，并保持行为要求。","when":"明确打算把 TypeScript 测试迁到 `@total-typescript/shoehorn`。","flow":"找到测试中的旧断言 → 分批替换夹具 → 跑类型检查与原测试 → 报告迁移范围。"},{"id":"matt/scaffold-exercises","repo":"matt","name":"scaffold-exercises","scope":"specific","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/misc/scaffold-exercises/SKILL.md","phase":"实施","title":"按课程仓库范式建练习","problem":"手建练习目录容易漏题目、答案、讲解或命名规则。","idea":"借课程目录约定和检查脚本规范生成练习结构。","when":"在采用该课程布局的仓库新增一组练习。","flow":"读最近的练习示例和规则 → 生成课程、题目、解答和讲解 → 跑对应 Lint。"},{"id":"matt/setup-pre-commit","repo":"matt","name":"setup-pre-commit","scope":"specific","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/misc/setup-pre-commit/SKILL.md","phase":"治理","title":"在提交前运行已有质量检查","problem":"格式、类型和测试问题要到提交之后才被发现。","idea":"把快速的既有检查接入 pre-commit，让反馈离修改更近。","when":"明确需要为仓库接入 Husky 和 lint-staged。","flow":"先读已有脚本与钩子 → 接格式和约定检查 → 用可控改动验证失败与正常提交路径。"},{"id":"matt/grill-me","repo":"matt","name":"grill-me","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grill-me/SKILL.md","phase":"对齐","title":"显式发起深度反向访谈","problem":"用户觉得方案差不多，但还有关键选项没有说清。","idea":"用轻量入口启动可复用的 grilling 决策树。","when":"要让 Agent 挑战一个想法、计划或决策，仓库文档更新可另选入口。","flow":"贴原始想法 → 按轮回答带建议的已就绪问题 → 确认共识后才进入执行。"},{"id":"matt/grilling","repo":"matt","name":"grilling","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grilling/SKILL.md","phase":"对齐","title":"按依赖展开决策树","problem":"无序追问容易把下游选择建立在前提猜测上。","idea":"Agent 自己查可查事实，一轮只处理前置条件已明确的问题，并给推荐答案。","when":"真决策没定、值得和用户深挖，或被其它 Skill 调用。","flow":"画出依赖关系 → 每轮提出当前可决定项 → 根据回答重算下一轮 → 等共识确认。"},{"id":"matt/handoff","repo":"matt","name":"handoff","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/handoff/SKILL.md","phase":"交接","title":"把会话交给下一位 Agent","problem":"上下文太长、要换模型或要去独立环境跑原型。","idea":"保留目标、当前状态、阻塞和入口，已有结论用来源指针复用。","when":"换会话、跨工具、跨人，或临时分流做原型。","flow":"写现状和下一步 → 引用规格、工单、提交和证据 → 用交接文档启动新会话。"},{"id":"matt/teach","repo":"matt","name":"teach","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/teach/SKILL.md","phase":"交接","title":"用工作区支持连续学习","problem":"一次解释无法建立长期技能，练习和反馈容易失散。","idea":"多会话逐步教学，在当前工作区持续保存学习和练习状态。","when":"用户希望真正学会某技巧，并愿意在后续会话练习。","flow":"确认学习目标和基础 → 安排一次可完成练习 → 留成果与反馈 → 让下次接着练。"},{"id":"matt/to-questionnaire","repo":"matt","name":"to-questionnaire","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/to-questionnaire/SKILL.md","phase":"对齐","title":"向真正能拍板的人收集决定","problem":"Agent 和当前用户都没有某项决策所需信息，等待成本不可控。","idea":"明确被问者、所需结果和填写方式，把问题整成可异步或共填的问卷。","when":"需要问另一位业务、人类专家或决策者，且必须拿到明确回答。","flow":"确认收件人和决定事项 → 生成清晰的 Markdown 问卷 → 收回回答后更新项目决策。"},{"id":"matt/wait-what","repo":"matt","name":"wait-what","scope":"standard","manual":true,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/wait-what/SKILL.md","phase":"交接","title":"在理解断开时重讲上一段","problem":"读者突然跟不上，直接往下解释会累积更多误解。","idea":"补足缺失背景，使用项目词汇表和清楚例子重新阐述。","when":"上一条回复没听懂，或者用户指出术语和上下文跳步。","flow":"指出哪段不清楚 → 用 GLOSSARY.md 术语和必要前提重讲 → 确认后继续原任务。"},{"id":"matt/writing-for-agents","repo":"matt","name":"writing-for-agents","scope":"standard","manual":false,"source":"https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/writing-for-agents/SKILL.md","phase":"治理","title":"写能改变 Agent 行为的文档","problem":"Skill、AGENTS.md 或指针文档里有模糊规则、重复信息和无效句子。","idea":"每条文字对应触发、动作或检查，留给读者的步骤清楚且可执行。","when":"新建、审查或改写 Agent 会直接读取的说明。","flow":"先定调用者与使用情境 → 删无行为影响的描述 → 把操作写成可验证步骤 → 跑代表性任务。"}]</script>
+  <script>(() => {
+  'use strict';
+
+  const catalog = JSON.parse(document.getElementById('atlas-data').textContent);
+  const index = new Map(catalog.map(skill => [skill.id, skill]));
+  const video = 'https://www.bilibili.com/video/BV1vfyczoE7U/';
+  const cases = {
+    xreader: {
+      name: 'XReader',
+      heading: '把 X 信息流做成中文朗读器',
+      scene: 'UP 主想在走路或开车时听 X 信息流，英文先译成中文，并希望复用 Android 的翻译和朗读能力。',
+      evidence: '动工前把读帖与翻页路线从 Android 无障碍服务改成 WebView 登录。视频演示到 GitHub 规格和 11 张工单。',
+      video: [229, '03:49 · 技术路线'],
+      steps: [
+        ['复述并校准需求', 'Codex 说出打算用无障碍服务，UP 主发现权限太大，提出在 WebView 中登录 X。', 'pstack/in-your-own-words'],
+        ['把体验说具体', '把逐篇朗读转成播放队列、后台播放、DOM 变更监听等可讨论的设计概念。', 'pstack/reframe'],
+        ['把共识变成规格', '把需求、实现边界和验收决定汇总为 XReader 第一版规格，发到 GitHub。', 'matt/to-spec'],
+        ['拆出能验收的工单', 'WebView 登录与中文 TTS 检测可先开工，串起朗读的工单等两个前置完成。', 'matt/to-tickets']
+      ],
+      links: [[462, '07:42 · 术语重述'], [657, '10:57 · GitHub 拆票']],
+      nextTitle: '拆完工单以后',
+      nextIntro: '流程示例 · 从一张可开工的票开始，做到可以复验和评审。',
+      continuation: [
+        ['接票并核对依赖', 'WebView 登录和中文 TTS 探测都可先开工。实现串起朗读的票之前，先核对两张前置票的验收结果。', '工单的验收条件和已确认的依赖。', ['matt/implement', 'matt/implement-spec']],
+        ['按一条用户行为实现', '用一条受控的英文帖子定第一片行为。先让「英文帖进入中文播放队列」的检查失败，再写让它通过的最小改动。', '最小改动和同一检查的先失败、后通过记录。', ['matt/tdd']],
+        ['从真实入口验收', '在模拟器打开应用，走读取、入队、朗读。保存操作、实际队列和播放结果，记录已覆盖的环境。', '可复跑的验证命令、截图或运行日志。', ['pstack/create-verification-skill', 'pstack/principle-prove-it-works']],
+        ['对照规格做评审', '回看这张票的用户故事与仓库约定。核对每条验收条件，例如何时将英文帖送入中文队列。', '已处理的评审意见和仍有风险的验收项。', ['matt/code-review']],
+        ['把证据带进 PR 和发布', 'PR 写清关联工单、前后行为和验证环境。评审通过后按仓库流程合并发布，发布后复跑最关键的朗读路径。', 'PR 与版本记录，以及发布后的验证结果。', ['matt/pr']]
+      ],
+      handoff: [
+        ['已决定', 'WebView 内登录 X。以 GitHub 第一版规格和 11 张工单为准。'],
+        ['证据和状态', '视频画面显示 WebView 登录和中文 TTS 检测两张票可独立开工，后续朗读集成依赖它们。'],
+        ['接手者下一步', '打开规格和对应票，先复述本轮要验证的一个行为。两张前置票验收通过后，再开始朗读集成。']
+      ],
+      incident: '假设 XReader 更新后，同一篇帖子有时会重复入队。',
+      retrospective: '证据是 Agent 最初打算用无障碍服务读取和翻页，UP 主在复述环节指出权限太大。把已选的 WebView 路线和权限取舍写回规格。复盘建议是让下次方案先列出要用的系统权限，以及每项权限对应的用户动作，再比较路线。验收看新方案是否把权限与动作逐项对上。'
+    },
+    smartreminder: {
+      name: 'SmartReminder',
+      heading: '把离家提醒问清楚，再跑一次',
+      scene: '初始想法是离家时提醒带饭等预设事项。哪些时候提醒、怎么判断离家、手机静音时要不要响，都待确定。',
+      evidence: '模拟器中跑了添加、保存、重开确认，保留截图和日志。真机和 ColorOS 后台行为在视频中仍待验证。',
+      video: [342, '05:42 · 离家线索'],
+      steps: [
+        ['把模糊想法问成选择', '从首版平台问到提醒时段、后台常驻和静音强度。UP 主确认了 25 个问题。', 'matt/grill-me'],
+        ['明确优先验证的线索', '把断开家庭 Wi-Fi 作为候选线索，同时明确单凭断网可能误报。', 'matt/grilling'],
+        ['生成项目验收 Skill', '查 Android 的启动和模拟器路径，留下诊断、功能索引、取证和清理方法。', 'pstack/create-verification-skill'],
+        ['跑用例并保留证据', '走添加事项、保存、重开确认的真实入口。UP 主还将验收 Skill 转成 Codex 中文版。', null]
+      ],
+      links: [[797, '13:17 · 模拟器验证']],
+      nextTitle: '模拟器验收以后',
+      nextIntro: '流程示例 · 用已获得的模拟器证据判断下一步要补哪些验证。',
+      continuation: [
+        ['补齐承诺范围内的证据', '如果版本承诺支持指定真机的后台提醒，就在目标设备上分别验证真实离家和 Wi-Fi 短暂抖动。', '按设备和环境标明的验收结果。', ['pstack/create-verification-skill', 'pstack/principle-prove-it-works']],
+        ['按规格评审', '核对提醒时段、重复触发、静音与后台行为，检查结果是否符合访谈中已确认的取舍。', '可审查的实现和已处理的发现。', ['matt/code-review']],
+        ['准备交付并复验', 'PR 附上模拟器与目标设备证据、已知边界和影响范围。按仓库流程交付后，复跑一次关键路径。', 'PR、版本记录和发布后复验。', ['matt/pr']]
+      ],
+      handoff: [
+        ['已决定', '先把断开家庭 Wi-Fi 当作待验证的离家线索，是否误报仍需用目标设备检验。'],
+        ['证据和状态', 'Android 模拟器已经跑过添加、保存、重开确认。真机和 ColorOS 后台提醒待测。'],
+        ['接手者下一步', '请人确认首发需要支持哪些设备。接手 Agent 复述边界后，对相应机型验证真实离家与 Wi-Fi 短暂抖动。']
+      ],
+      incident: '假设 SmartReminder 在手机短暂断开家庭 Wi-Fi、用户还在家时也发出了提醒。',
+      retrospective: '视频中的证据是模拟器跑通添加、保存、重开确认，真机与 ColorOS 后台仍待测。把环境、已跑用例和待测范围写入验证手册。如果一次 AI 报告把模拟器结果写成真机通过，复盘就指出那条结论和缺失的设备结果，并要求下次按设备逐项列证。'
+    }
+  };
+  const handoffSteps = [
+    ['换 Agent 或开启新会话', '用 handoff 留下目标、已定取舍、当前工单或分支、已跑的检查和未解决的阻塞。引用原规格、命令和日志，让接手者直接查证。', '一份可访问的交接文档，指明下一步从哪里开始。', ['matt/handoff']],
+    ['人回来接手或评审', '用 ketchup 说明离开期间发生的变化、结果靠什么证据支持、有哪些决定在等人。上一段解释太晦涩时用 bro，想理解原理时用 teach。', '一页可读的进度、验证边界和待拍板选项。', ['pstack/ketchup', 'pstack/bro', 'pstack/teach']],
+    ['让接手方复述，纠正偏差', '新 Agent 用自己的话复述目标、约束和下一步准备验证的行为。人确认或纠正关键差异。仍有业务取舍时，用 grilling 把决定问清楚。', '双方确认的下一步，以及明确的完成条件。', ['pstack/in-your-own-words', 'matt/grilling']]
+  ];
+  const repairSteps = [
+    ['分诊并决定是否止损', '记录版本、设备、触发条件、影响范围和实际现象。先判断紧急程度，必要时按现有流程止损或回滚。', '有证据的缺陷工单和处理优先级。', ['matt/triage', 'pstack/blast-radius']],
+    ['先让原来的故障稳定出现', '用问题发生的同类环境回放，再缩小到最短触发步骤，保存它确实失败的命令和输出。', '能稳定捕捉原症状的失败用例或复现脚本。', ['matt/diagnosing-bugs']],
+    ['修根因并做回归', '先让复现用例变红。修改造成错误状态的位置，再重跑原复现和相邻正常场景。', '改前失败、改后通过的证据。', ['pstack/tdd', 'pstack/principle-prove-it-works']],
+    ['评审热修和发布后复验', '在修复 PR 带上影响范围、回归证据和回滚要点。按仓库流程交付后，用同一入口复验并观察原症状。', '修复 PR、版本和回归记录。', ['matt/code-review', 'matt/pr']],
+    ['把复发原因处理掉', '如果同类问题反复发生，补上能抓住它的测试、类型或检查，再用一次失败样例证明约束有效。', '能重复执行的预防检查，或有依据的后续工单。', ['matt/retro', 'pstack/correct']]
+  ];
+  const docsSteps = [
+    ['维护使用和排障说明', '根据已合并的实现更新真实入口、必要配置和常见问题。操作说明用实际步骤，发布记录只留下影响读者的变化。', '可照着操作的 README、运行手册或发布说明。', ['pstack/technical-writing']],
+    ['留住业务术语和重要决策', '稳定的业务名词写入 GLOSSARY.md。遇到难逆转、未来读者需要解释且存在真实取舍的决定，考虑写 ADR 并连回证据。', '可追溯的术语定义、规格或决策记录。', ['matt/domain-modeling']],
+    ['让验收手册跟上实际行为', '同步功能索引、启动命令、复现步骤和取证方式。把 Agent 要读的入口链接到这些权威来源。', '可复跑的验证 Skill 和准确的检查范围。', ['pstack/maintain-verification-skill', 'matt/writing-for-agents']]
+  ];
+  const retroSteps = [
+    ['用 retro 复盘指定会话', '对照目标、实际回复、工具输出、改动和验证结果。找出浪费时间或导致误交付的行为，再区分证据和归因推断。', '按影响排序的观察、原因和改正建议。', ['matt/retro']],
+    ['用 reflect 提出 Skill 改动', '如果问题暴露了触发条件、步骤或验收规则的长期缺口，指出负责的 Skill，写明改哪一处、为什么改、怎么复验。确认后再编辑。', '可审查的修改提案和验证办法。', ['pstack/reflect']],
+    ['用 correct 处理反复出现的错误', '同类问题再次出现时，优先找能约束它的架构、类型、Lint、CI 或测试。用过去的错误样例验证能否拦住。', '失败旧例、通过新例，以及可反复执行的检查。', ['pstack/correct']]
+  ];
+  const followUps = [
+    ['想法清楚，验证方法还空着', ['pstack/sharpen']],
+    ['说明文件积累，或仓库越来越难改', ['pstack/no-prose', 'matt/improve-codebase-architecture']]
+  ];
+  const scopeLabels = { standard: '常规 Skill', principle: '工作原则', experimental: '实验条目', specific: '专用工具' };
+  const repoLabels = { pstack: 'pstack', matt: 'Matt Pocock' };
+  const fieldLabels = { problem: '解决什么问题', idea: '背后的思想', when: '什么时候用', flow: '怎么接入工作流' };
+  const aliases = {
+    'matt/to-spec': 'to-prd PRD 需求文档 规格',
+    'matt/to-tickets': 'to-issues to-plan 工单 拆票 垂直切片',
+    'matt/grill-me': '反向采访 追问 离家 SmartReminder',
+    'matt/grilling': '反向采访 追问 离家 SmartReminder',
+    'pstack/in-your-own-words': '复述 WebView 无障碍 XReader',
+    'pstack/reframe': '专业词汇 XReader',
+    'pstack/create-verification-skill': '模拟器 浏览器 验证 测试 SmartReminder',
+    'matt/tdd': '红绿 重构 test driven',
+    'pstack/tdd': '红绿 回归测试 test driven'
+  };
+
+  const $ = id => document.getElementById(id);
+  const detail = $('skill-detail');
+  const tabs = [...document.querySelectorAll('[data-case]')];
+  const repoButtons = [...document.querySelectorAll('[data-repo]')];
+  const search = $('search');
+  let repoFilter = '';
+  let activeSkill = '';
+  let returnHash = '#catalog';
+  let detailTrigger = null;
+
+  function element(tag, name, content) {
+    const result = document.createElement(tag);
+    if (name) result.className = name;
+    if (content) result.textContent = content;
+    return result;
+  }
+
+  function outbound(label, href) {
+    const link = element('a', 'text-link', label);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
+
+  function skillLink(id, className, label) {
+    const skill = index.get(id);
+    const link = element('a', className, label ?? skill.name);
+    link.href = `#skill/${id}`;
+    link.dataset.skill = id;
+    return link;
+  }
+
+  function renderProgression(list, entries) {
+    for (const [title, action, deliverable, skills] of entries) {
+      const card = element('li', 'progression-step');
+      const result = element('p', 'progression-result');
+      result.append(element('span', '', '交付物'), document.createTextNode(deliverable));
+      const links = element('div', 'next-links');
+      for (const id of skills) links.append(skillLink(id));
+      card.append(element('strong', '', title), element('p', '', action), result, links);
+      list.append(card);
+    }
+  }
+
+  function showCaseExamples(item) {
+    $('repair-example').textContent = item.incident;
+    $('wrap-example-title').textContent = `${item.name} · 文档与复盘示例`;
+    $('wrap-example-text').textContent = item.retrospective;
+    const list = $('handoff-example');
+    list.setAttribute('aria-label', `${item.name} 的交接示例`);
+    list.replaceChildren();
+    for (const [label, content] of item.handoff) {
+      const row = element('div');
+      row.append(element('dt', '', label), element('dd', '', content));
+      list.append(row);
+    }
+  }
+
+  function renderCases() {
+    const panels = $('case-panels');
+    for (const [key, item] of Object.entries(cases)) {
+      const panel = element('section', `case-panel case-${key}`);
+      panel.id = `case-${key}`;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', `tab-${key}`);
+      panel.hidden = key !== 'xreader';
+
+      const top = element('div', 'case-top');
+      const intro = element('div');
+      intro.append(element('h3', '', item.heading), element('p', '', item.scene));
+      const evidence = element('div', 'case-evidence');
+      evidence.append(element('strong', '', '视频中的结果'), element('p', '', item.evidence), outbound(item.video[1], `${video}?t=${item.video[0]}`));
+      top.append(intro, evidence);
+
+      const steps = element('ol', 'case-track');
+      for (const [title, description, skill] of item.steps) {
+        const step = element('li', 'case-step');
+        step.append(element('strong', '', title), element('p', '', description));
+        if (skill) step.append(skillLink(skill, 'step-code'));
+        steps.append(step);
+      }
+      const links = element('div', 'next-links');
+      for (const [seconds, label] of item.links) links.append(outbound(label, `${video}?t=${seconds}`));
+
+      const continuation = element('section', 'case-continuation');
+      const heading = element('h4', '', item.nextTitle);
+      heading.id = `continuation-${key}-title`;
+      continuation.setAttribute('aria-labelledby', heading.id);
+      const next = element('ol', 'progression-grid');
+      renderProgression(next, item.continuation);
+      continuation.append(heading, element('p', '', item.nextIntro), next);
+
+      panel.append(top, steps, links, continuation);
+      panels.append(panel);
+    }
+    renderProgression($('handoff-steps'), handoffSteps);
+    renderProgression($('repair-steps'), repairSteps);
+    renderProgression($('docs-steps'), docsSteps);
+    renderProgression($('retro-steps'), retroSteps);
+    showCaseExamples(cases.xreader);
+
+    for (const [title, skills] of followUps) {
+      const card = element('div', 'next-card');
+      const links = element('div', 'next-links');
+      const names = skills.map(id => index.get(id).name);
+      for (const id of skills) {
+        const skill = index.get(id);
+        const repeated = names.indexOf(skill.name) !== names.lastIndexOf(skill.name);
+        links.append(skillLink(id, '', repeated ? `${repoLabels[skill.repo]} · ${skill.name}` : skill.name));
+      }
+      card.append(element('strong', '', title), links);
+      $('next-grid').append(card);
+    }
+  }
+
+  function showCase(active) {
+    showCaseExamples(cases[active]);
+    for (const button of tabs) {
+      const current = button.dataset.case === active;
+      button.tabIndex = current ? 0 : -1;
+      button.setAttribute('aria-selected', current);
+      $(`case-${button.dataset.case}`).hidden = !current;
+    }
+  }
+
+  function titleText(skill) {
+    const main = `${repoLabels[skill.repo]} · ${skill.phase}`;
+    return skill.scope === 'standard' ? main : `${main} · ${scopeLabels[skill.scope]}`;
+  }
+
+  const haystacks = new Map(catalog.map(skill => {
+    const { id, name, repo, phase, scope, title, problem, idea, when, flow } = skill;
+    const author = repo === 'pstack' ? '土豆姐 Lauren Tan Poteto' : 'Matt Pocock';
+    const text = [name, repoLabels[repo], author, phase, scopeLabels[scope], title, problem, idea, when, flow, aliases[id]].join(' ');
+    return [id, text.toLocaleLowerCase()];
+  }));
+
+  function renderCatalog() {
+    const grid = $('skill-grid');
+    const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const stage = $('stage').value;
+    const scope = $('scope').value;
+    const show = catalog.filter(skill => {
+      const matchesRepo = !repoFilter || skill.repo === repoFilter;
+      const matchesStage = !stage || skill.phase === stage;
+      const matchesScope = !scope || skill.scope === scope;
+      return matchesRepo && matchesStage && matchesScope && terms.every(term => haystacks.get(skill.id).includes(term));
+    });
+
+    const cards = document.createDocumentFragment();
+    for (const skill of show) {
+      const card = skillLink(skill.id, 'skill-card');
+      card.replaceChildren(
+        element('span', `card-meta${skill.repo === 'matt' ? ' is-matt' : ''}`, titleText(skill)),
+        element('strong', '', skill.name),
+        element('p', '', skill.title)
+      );
+      cards.append(card);
+    }
+    if (!show.length) {
+      const blank = element('div', 'empty');
+      blank.append(element('p', '', '没有找到匹配的 Skill。换个关键词，或清除筛选。'));
+      const clear = element('button', 'button', '清除筛选');
+      clear.type = 'button';
+      clear.addEventListener('click', () => {
+        $('catalog-controls').reset();
+        setRepo('');
+        search.focus();
+      });
+      blank.append(clear);
+      cards.append(blank);
+    }
+    grid.replaceChildren(cards);
+    $('result-count').textContent = `${show.length} / ${catalog.length} 个 Skill`;
+  }
+
+  function setRepo(repo) {
+    repoFilter = repo;
+    for (const button of repoButtons) button.setAttribute('aria-pressed', button.dataset.repo === repo);
+    renderCatalog();
+  }
+
+  function openDetail(skill) {
+    if (activeSkill === skill.id && detail.open) return;
+    activeSkill = skill.id;
+    const invocation = skill.scope === 'principle' ? '按 playbook 条件选用' : skill.manual ? '上游声明手动触发' : '可按任务触发';
+    $('detail-meta').textContent = `${titleText(skill)} · ${invocation}`;
+    $('detail-title').textContent = skill.name;
+    $('detail-subtitle').textContent = skill.title;
+    const fields = $('detail-fields');
+    fields.replaceChildren();
+    for (const [key, label] of Object.entries(fieldLabels)) {
+      const section = element('div');
+      const value = element('dd');
+      if (key === 'flow') {
+        const steps = element('ol', 'detail-flow');
+        for (const step of skill.flow.split(' → ')) steps.append(element('li', '', step));
+        value.append(steps);
+      } else {
+        value.textContent = skill[key];
+      }
+      section.append(element('dt', '', label), value);
+      fields.append(section);
+    }
+    const caseLinks = $('detail-cases');
+    const matching = Object.entries(cases).filter(([, item]) =>
+      item.steps.some(([, , id]) => id === skill.id) || item.continuation.some(([, , , ids]) => ids.includes(skill.id))
+    );
+    caseLinks.replaceChildren();
+    caseLinks.hidden = matching.length === 0;
+    if (matching.length) {
+      caseLinks.append(element('strong', '', '查看实战'));
+      for (const [key, item] of matching) {
+        const link = element('a', '', item.name);
+        link.href = `#case-${key}`;
+        link.dataset.caseJump = key;
+        caseLinks.append(link);
+      }
+    }
+    $('detail-source').href = skill.source;
+    if (!detail.open) detail.showModal();
+    detail.scrollTop = 0;
+    $('detail-title').focus();
+  }
+
+  function syncHash() {
+    const fragment = location.hash.slice(1);
+    if (fragment.startsWith('skill/')) {
+      const skill = index.get(fragment.slice(6));
+      if (skill) openDetail(skill);
+      return;
+    }
+    if (detail.open) detail.close();
+    if (fragment.startsWith('case-')) {
+      const key = fragment.slice(5);
+      if (Object.hasOwn(cases, key)) {
+        showCase(key);
+        $('cases').scrollIntoView({ block: 'start' });
+      }
+    }
+  }
+
+  renderCases();
+  renderCatalog();
+
+  $('copy-retro').addEventListener('click', async () => {
+    const field = $('retro-prompt-text');
+    try {
+      await navigator.clipboard.writeText(field.value);
+      $('retro-copy-status').textContent = '已复制提示词。';
+    } catch {
+      field.focus();
+      field.select();
+      $('retro-copy-status').textContent = '已选中提示词，可使用复制快捷键。';
+    }
+  });
+
+  $('catalog-controls').addEventListener('submit', event => event.preventDefault());
+  $('catalog-controls').addEventListener('input', renderCatalog);
+  for (const button of repoButtons) button.addEventListener('click', () => setRepo(button.dataset.repo));
+  for (const button of tabs) {
+    button.addEventListener('click', () => showCase(button.dataset.case));
+    button.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs.find(item => item !== button);
+      showCase(next.dataset.case);
+      next.focus();
+    });
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.dataset.skill) {
+      detailTrigger = link;
+      returnHash = location.hash && !location.hash.startsWith('#skill/') ? location.hash : '#catalog';
+      if (location.hash === link.hash) openDetail(index.get(link.dataset.skill));
+    } else if (link.dataset.caseJump && location.hash === link.hash) {
+      showCase(link.dataset.caseJump);
+      $('cases').scrollIntoView({ block: 'start' });
+    }
+  });
+  $('close-detail').addEventListener('click', () => detail.close());
+  detail.addEventListener('click', event => { if (event.target === detail) detail.close(); });
+  detail.addEventListener('close', () => {
+    activeSkill = '';
+    if (location.hash.startsWith('#skill/')) history.replaceState(null, '', returnHash);
+    if (detailTrigger?.isConnected) detailTrigger.focus({ preventScroll: true });
+  });
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
+})();
+</script>
+</body>
+</html>
