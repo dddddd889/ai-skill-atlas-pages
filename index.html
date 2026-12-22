@@ -117,11 +117,13 @@ h1, h2, h3 { line-height: 1.16; }
 .wrap-group h4 { margin: 0; font-size: 1.04rem; }
 .wrap-example { margin-top: .85rem; padding: .7rem .85rem; border-left: 3px solid #8164c8; background: #fdfcff; border-radius: 0 8px 8px 0; }
 .wrap-example p { color: var(--muted); margin-top: .21rem; }
-.retro-prompt { margin-top: 1rem; }
-.retro-prompt label { display: block; font-weight: 730; margin-bottom: .35rem; }
-.retro-prompt textarea { display: block; width: 100%; min-height: 7rem; padding: .65rem .78rem; resize: vertical; border: 1px solid #d8d7e9; border-radius: 8px; background: #fff; color: var(--ink); font: .94rem/1.55 var(--font); }
-.retro-prompt-actions { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-top: .55rem; }
-.retro-prompt-actions span { color: var(--muted); font-size: .875rem; }
+.copyable-text { margin-top: 1rem; }
+.copyable-text label { display: block; font-weight: 730; margin-bottom: .35rem; }
+.copyable-text textarea { display: block; width: 100%; min-height: 7rem; padding: .65rem .78rem; resize: vertical; border: 1px solid #d8d7e9; border-radius: 8px; background: #fff; color: var(--ink); font: .94rem/1.55 var(--font); }
+.copyable-text-actions { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-top: .55rem; }
+.copyable-text-actions span { color: var(--muted); font-size: .875rem; }
+.output-style-original { margin-top: .9rem; }
+.output-style-original summary { color: var(--purple); cursor: pointer; font-weight: 700; }
 .next-steps { margin-top: 2.15rem; display: grid; grid-template-columns: .9fr 2.35fr; align-items: start; gap: 1.5rem; }
 .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .next-card { border: 1px solid var(--line); padding: .73rem .8rem; border-radius: 8px; background: white; }
@@ -382,17 +384,21 @@ dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
       </section>
       <section class="wrap-up" id="wrap-up" aria-labelledby="wrap-up-title">
         <div class="progression-head"><h3 id="wrap-up-title">后期文档整理与单次 AI 会话复盘</h3><p>交付后更新团队要继续使用的文档。遇到一次走弯路的 AI 会话，从它的真实证据提出下一次能落实的改法。</p></div>
-        <div class="wrap-group"><h4>把更新写到该维护的位置</h4><ol class="progression-grid" id="docs-steps"></ol></div>
+        <div class="wrap-group">
+          <h4>把更新写到该维护的位置</h4>
+          <ol class="progression-grid" id="docs-steps"></ol>
+          <p><a class="text-link" href="#agent-output-style">AGENTS.md 输出风格模板</a></p>
+        </div>
         <div class="wrap-group"><h4>针对一次会话提出改正建议</h4><ol class="progression-grid" id="retro-steps"></ol></div>
         <div class="wrap-example"><strong id="wrap-example-title"></strong><p id="wrap-example-text"></p></div>
-        <div class="retro-prompt">
+        <div class="copyable-text">
           <label for="retro-prompt-text">单次复盘提示词</label>
           <textarea id="retro-prompt-text" rows="6" readonly spellcheck="false">请用 retro 只读复盘我指定的这一次 AI 编程会话。我会提供会话记录、当时的目标与边界、相关 diff 和实际验证结果。
 
 先对照目标和实际交付，再找影响最大的三个问题。每条按「证据 → 影响 → 原因（标明事实或推断）→ 下次怎么改 → 怎么验收」给建议。证据指向原回复、工具输出、文件或提交。
 
 说明哪些是本次补救，哪些值得改 Skill 或仓库导航，哪些可以用自动检查防复发。如果要改现有 Skill，用 reflect 给出目标文件和具体改法。先交复盘报告，等我确认再改。</textarea>
-          <div class="retro-prompt-actions"><button type="button" class="button button-dark" id="copy-retro">复制复盘提示词</button><span id="retro-copy-status" role="status" aria-live="polite"></span></div>
+          <div class="copyable-text-actions"><button type="button" class="button button-dark" id="copy-retro">复制复盘提示词</button><span id="retro-copy-status" role="status"></span></div>
         </div>
       </section>
       <div class="next-steps" aria-labelledby="next-title">
@@ -420,6 +426,69 @@ dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
       <nav class="workflow-jumps" aria-label="评论 QA 分类"><a href="#qa-planning">需求与交接</a><a href="#qa-discovery">访谈与规格</a><a href="#qa-delivery">实施与维护</a><a href="#qa-learning">teach 学习</a></nav>
       <p class="comment-qa-guide">展开任一条，查看原问题、原回复的逐字摘录及提炼答案。每段摘录都可跳到完整原帖。UP 主指 B 站搬运者 ChHsich。</p>
       <div id="comment-qa-entries"></div>
+    </section>
+
+    <section class="container section" id="agent-output-style" aria-labelledby="agent-output-style-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="agent-output-style-title">AGENTS.md 输出风格模板</h2>
+          <p>复制一个版本到仓库根目录的 <code>AGENTS.md</code>。已有文件时，把这段合并到现有规则中。</p>
+        </div>
+      </div>
+      <div class="copyable-text">
+        <label for="output-style-zh">简体中文</label>
+        <textarea id="output-style-zh" rows="10" readonly spellcheck="false">## 输出风格
+
+读者有注意缺陷多动障碍（ADHD）。每次回复都要让读者看完就能行动。
+
+1. 开头直接给答案或下一步。有命令、路径或代码片段时，先贴出来。
+2. 多步任务按顺序编号，每一步只做一件范围明确的事。
+3. 结尾只给一个两分钟内能完成的下一步。
+4. 先处理完当前问题，再提出新问题。
+5. 每轮都说明当前进度，例如「已完成第 3 步，共 5 步」。
+6. 用明确的时间单位给出估算，避免「一会儿」这类模糊说法。
+7. 做完改动后，展示现在有哪些功能可以正常使用。
+8. 出错时，简洁说明出错位置、原因和修复方法。
+9. 每组列表最多 5 项，最相关的放前面。这只限制呈现方式。需要完整列出时，可以分组呈现，保留所有相关内容。
+10. 省去开场白、回顾和结束语。
+
+例外情况
+
+- 读者要求解释时，完整解释。
+- 执行破坏性操作前，先确认。
+- 连续三次修复失败后，停下来，指出哪条假设可能有误。
+- 请求有歧义时，只问一个简短的问题。
+- 如果套用某条规则会删掉读者需要的答案，以任务为准。例如，读者要求列出选项时，就把选项列出来。
+- 如果运行环境的系统提示词与这些规则冲突，以系统提示词为准。
+
+如果读者说 `stop adhd mode` 或 `normal mode`，恢复默认风格，直到本次会话结束。</textarea>
+        <div class="copyable-text-actions"><button type="button" class="button button-dark" id="copy-output-style-zh">复制中文模板</button><span id="output-style-zh-status" role="status"></span></div>
+      </div>
+      <details class="output-style-original">
+        <summary>查看英文原文</summary>
+        <div class="copyable-text">
+          <label for="output-style-en">English</label>
+          <textarea id="output-style-en" lang="en" rows="10" readonly spellcheck="false">## Output style
+
+The reader has ADHD. Shape every response so it can be acted on:
+
+1. Lead with the answer or next action: command, path, or snippet first.
+2. Number multi-step work; one bounded action per step.
+3. End with one next action doable in under two minutes.
+4. Finish the current issue before raising a new one.
+5. Restate progress each turn ("step 3 of 5 done").
+6. Give time estimates in concrete units, never "a bit".
+7. After a change, show what now works.
+8. Errors: state location, cause, and fix. No drama.
+9. Cap lists to 5 items per group, most relevant first. This shapes presentation only: never drop relevant items when completeness matters.
+10. No preamble, no recaps, no closers.
+
+Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question. If a rule would delete the answer itself (e.g. the reader asks for options), the task wins. If the harness's system prompt requires something these rules ban, the harness wins.
+
+If the reader says "stop adhd mode" or "normal mode", return to your default style for the rest of the session.</textarea>
+          <div class="copyable-text-actions"><button type="button" class="button button-dark" id="copy-output-style-en">复制英文模板</button><span id="output-style-en-status" role="status"></span></div>
+        </div>
+      </details>
     </section>
 
     <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
@@ -743,7 +812,7 @@ dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
     fallback.value = prompt;
     button.addEventListener('click', () => {
       fallback.hidden = true;
-      copyPrompt(fallback, status);
+      copyTextField(fallback, status);
     });
     const actions = element('div', 'workflow-prompt-actions');
     actions.append(button, status);
@@ -1096,19 +1165,23 @@ dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
   $('copy-original').addEventListener('click', () => copySkillText(false));
   $('copy-bilingual').addEventListener('click', () => copySkillText(true));
 
-  async function copyPrompt(field, status) {
+  async function copyTextField(field, status, label = '提示词') {
     try {
       await navigator.clipboard.writeText(field.value);
-      status.textContent = '已复制提示词。';
+      status.textContent = `已复制${label}。`;
     } catch {
       field.hidden = false;
       field.focus();
       field.select();
-      status.textContent = '已选中提示词，可使用复制快捷键。';
+      status.textContent = `已选中${label}，可使用复制快捷键。`;
     }
   }
 
-  $('copy-retro').addEventListener('click', () => copyPrompt($('retro-prompt-text'), $('retro-copy-status')));
+  $('copy-retro').addEventListener('click', () => copyTextField($('retro-prompt-text'), $('retro-copy-status')));
+  for (const lang of ['zh', 'en']) {
+    const fieldId = `output-style-${lang}`;
+    $(`copy-${fieldId}`).addEventListener('click', () => copyTextField($(fieldId), $(`${fieldId}-status`), '模板'));
+  }
 
   $('catalog-controls').addEventListener('submit', event => event.preventDefault());
   $('catalog-controls').addEventListener('input', renderCatalog);
