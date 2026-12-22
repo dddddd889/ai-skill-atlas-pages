@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="从 XReader 和 SmartReminder 的实战出发，查阅 Lauren Tan 的 pstack 与 Matt Pocock 的 100 个 AI 编程 Skill。">
+  <meta name="description" content="从 XReader 和 SmartReminder 的实战出发，查阅 Lauren Tan 的 pstack 与 Matt Pocock 的 Skill 和工作原则。">
   <title>AI Skill 实战手册</title>
   <style>:root {
   --ink: #17172a;
@@ -143,6 +143,7 @@ h1, h2, h3 { line-height: 1.16; }
 .catalog-controls select { appearance: none; padding-right: 1.75rem; }
 .select-wrap::after { content: ""; position: absolute; right: .78rem; top: 43%; width: 7px; height: 7px; border-right: 1.6px solid #54546e; border-bottom: 1.6px solid #54546e; transform: rotate(45deg); pointer-events: none; }
 .catalog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-block: 1rem; }
+.pstack-catalog-guide { margin: -.45rem 0 1rem; color: var(--muted); font-size: .9rem; }
 .repo-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
 .repo-filters button { white-space: nowrap; border: 1px solid #d8d8e6; background: #fff; color: #414159; padding: .27rem .58rem; border-radius: 7px; font-size: .875rem; font-weight: 630; }
 .repo-filters button span { color: #68667a; margin-left: .16rem; }
@@ -351,7 +352,7 @@ dialog::backdrop { background: #16112c95; backdrop-filter: blur(3px); }
           <p class="hero-authors"><span>Lauren Tan · pstack</span><span>Matt Pocock · Skills</span></p>
           <h1 id="main-title">从手头的任务出发，<br><em>找到合适的 Skill</em></h1>
           <p class="hero-intro">从两个真实项目出发，看需求怎样变成工单，工单怎样实现、验证和交付，以及上线后遇到问题怎么修。</p>
-          <div class="hero-actions"><a class="button button-bright" href="#cases">看实战案例</a><a class="button button-outline" href="#catalog">查 100 个 Skill</a></div>
+          <div class="hero-actions"><a class="button button-bright" href="#cases">看实战案例</a><a class="button button-outline" href="#catalog">查完整目录</a></div>
         </div>
         <div class="hero-routes" aria-label="两条实践路线">
           <a class="hero-route route-x" href="#case-xreader" data-case-jump="xreader">
@@ -497,12 +498,13 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
         <form class="catalog-controls" role="search" aria-label="搜索 Skill" id="catalog-controls">
           <div class="search-field"><label for="search">搜索 Skill</label><div class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input type="search" id="search" placeholder="试试 复现、拆票、tdd" autocomplete="off" aria-describedby="result-count"></div></div>
           <div class="select-field"><label for="stage">工作流阶段</label><span class="select-wrap"><select id="stage"><option value="">全部阶段</option><option>对齐</option><option>设计</option><option>实施</option><option>验证</option><option>交接</option><option>治理</option></select></span></div>
-          <div class="select-field"><label for="scope">上游收录</label><span class="select-wrap"><select id="scope"><option value="">全部类型</option><option value="standard">常规 Skill</option><option value="principle">pstack 原则</option><option value="experimental">Matt 实验条目</option><option value="specific">Matt 专用工具</option></select></span></div>
+          <div class="select-field"><label for="scope">条目类型</label><span class="select-wrap"><select id="scope"><option value="">全部类型</option></select></span></div>
         </form>
         <div class="catalog-toolbar">
           <div class="repo-filters" role="group" aria-label="仓库筛选"><button type="button" data-repo="" aria-pressed="true">全部 <span>100</span></button><button type="button" data-repo="pstack" aria-pressed="false">pstack <span>60</span></button><button type="button" data-repo="matt" aria-pressed="false">Matt Pocock <span>40</span></button></div>
           <p id="result-count" role="status" aria-live="polite"></p>
         </div>
+        <p id="pstack-catalog-guide" class="pstack-catalog-guide" hidden>工作原则通常由 <code>poteto-mode</code> 或其他 Skill 按条件引用。可在「条目类型」中单独查看。<a class="text-link" href="https://raw.githubusercontent.com/cursor/plugins/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/README.md" target="_blank" rel="noopener noreferrer">查看上游说明</a></p>
         <div class="skill-grid" id="skill-grid"></div>
         <noscript><p class="empty">此手册的案例切换和目录需要 JavaScript。可以直接打开页脚的官方源码列表。</p></noscript>
       </div>
@@ -647,6 +649,11 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
     ['说明文件积累，或仓库越来越难改', ['pstack/no-prose', 'matt/improve-codebase-architecture']]
   ];
   const scopeLabels = { standard: '常规 Skill', principle: '工作原则', experimental: '实验条目', specific: '专用工具' };
+  const scopeOptions = {
+    '': [['', '全部类型'], ['standard', '常规 Skill'], ['principle', 'pstack 工作原则'], ['experimental', 'Matt 实验条目'], ['specific', 'Matt 专用工具']],
+    pstack: [['standard', '可直接调用'], ['principle', '工作原则'], ['', '完整目录']],
+    matt: [['', '全部类型'], ['standard', '常规 Skill'], ['experimental', '实验条目'], ['specific', '专用工具']]
+  };
   const repoLabels = { pstack: 'pstack', matt: 'Matt Pocock' };
   const fieldLabels = { problem: '解决什么问题', idea: '背后的思想', when: '什么时候用', scenarios: '使用场景', flow: '怎么接入工作流' };
   const aliases = {
@@ -672,6 +679,7 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
   const tabs = [...document.querySelectorAll('[data-case]')];
   const repoButtons = [...document.querySelectorAll('[data-repo]')];
   const search = $('search');
+  const scopeFilter = $('scope');
   let repoFilter = '';
   let activeSkill = '';
   let returnHash = '#catalog';
@@ -978,12 +986,12 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
     const grid = $('skill-grid');
     const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const stage = $('stage').value;
-    const scope = $('scope').value;
-    const show = catalog.filter(skill => {
-      const matchesRepo = !repoFilter || skill.repo === repoFilter;
+    const scope = scopeFilter.value;
+    const repoSkills = repoFilter ? catalog.filter(skill => skill.repo === repoFilter) : catalog;
+    const show = repoSkills.filter(skill => {
       const matchesStage = !stage || skill.phase === stage;
       const matchesScope = !scope || skill.scope === scope;
-      return matchesRepo && matchesStage && matchesScope && terms.every(term => haystacks.get(skill.id).includes(term));
+      return matchesStage && matchesScope && terms.every(term => haystacks.get(skill.id).includes(term));
     });
 
     const cards = document.createDocumentFragment();
@@ -998,7 +1006,7 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
     }
     if (!show.length) {
       const blank = element('div', 'empty');
-      blank.append(element('p', '', '没有找到匹配的 Skill。换个关键词，或清除筛选。'));
+      blank.append(element('p', '', '没有找到匹配的条目。换个关键词，或清除筛选。'));
       const clear = element('button', 'button', '清除筛选');
       clear.type = 'button';
       clear.addEventListener('click', () => {
@@ -1010,11 +1018,23 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
       cards.append(blank);
     }
     grid.replaceChildren(cards);
-    $('result-count').textContent = `${show.length} / ${catalog.length} 个 Skill`;
+    $('result-count').textContent = `${show.length} / ${repoSkills.length} 个条目`;
   }
 
   function setRepo(repo) {
+    const options = scopeOptions[repo].map(([value, label]) => {
+      const option = element('option', '', label);
+      option.value = value;
+      return option;
+    });
+    const currentScope = scopeFilter.value;
+    if (repoFilter === repo || (repoFilter !== 'pstack' && repo !== 'pstack')) {
+      const current = options.find(option => option.value === currentScope);
+      if (current) current.selected = true;
+    }
     repoFilter = repo;
+    scopeFilter.replaceChildren(...options);
+    $('pstack-catalog-guide').hidden = repo !== 'pstack';
     for (const button of repoButtons) button.setAttribute('aria-pressed', button.dataset.repo === repo);
     renderCatalog();
   }
@@ -1046,7 +1066,7 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
   function openDetail(skill) {
     if (activeSkill === skill.id && detail.open) return;
     activeSkill = skill.id;
-    const invocation = skill.scope === 'principle' ? '按 playbook 条件选用' : skill.manual ? '上游声明手动触发' : '可按任务触发';
+    const invocation = skill.scope === 'principle' ? '按条件引用' : skill.manual ? '上游声明手动触发' : '可按任务触发';
     $('detail-meta').textContent = `${titleText(skill)} · ${invocation}`;
     $('detail-title').textContent = skill.name;
     $('detail-subtitle').textContent = skill.title;
@@ -1130,7 +1150,7 @@ If the reader says "stop adhd mode" or "normal mode", return to your default sty
   }
 
   renderCases();
-  renderCatalog();
+  setRepo('');
   renderMattWorkflow();
   renderCommentQA();
   $('notice-pstack').textContent = licenses.pstack;
